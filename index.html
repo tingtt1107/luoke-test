@@ -1,1264 +1,998 @@
 <!--
-  ╔══════════════════════════════════════════════════════════════╗
-  ║   洛克王国 SBTI 精灵人格测试 - index.html                     ║
-  ║   一个文件，纯静态，开箱即用。                                 ║
-  ╠══════════════════════════════════════════════════════════════╣
-  ║   🚀 免费部署方式：                                           ║
-  ║   1. GitHub Pages：把文件推到 GitHub，在 Settings → Pages    ║
-  ║      里开启，选 main 分支根目录即可。                          ║
-  ║   2. Vercel：拖拽 index.html 到 vercel.com/new 即可部署。    ║
-  ║   3. Cloudflare Pages：连接 GitHub 仓库，构建命令留空，       ║
-  ║      输出目录填 "/"，一键搞定。                                ║
-  ╚══════════════════════════════════════════════════════════════╝
+  ╔════════════════════════════════════════════╗
+  ║   洛克王国 · 精灵人格测试  index.html       ║
+  ╠════════════════════════════════════════════╣
+  ║ 🚀 部署方式                                 ║
+  ║ Vercel      → 导入 GitHub 仓库一键部署      ║
+  ║ Cloudflare  → Pages > Upload assets 拖入   ║
+  ║ GitHub Pages→ Settings > Pages 开启        ║
+  ╚════════════════════════════════════════════╝
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>洛克王国 · 精灵人格测试</title>
-  <meta name="description" content="你是哪只洛克王国精灵？25道题告诉你真相（也可能是假相）" />
-
-  <!-- 像素字体 + 正文字体 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
-
+  <meta name="description" content="你是哪只洛克王国精灵？25道题，找到你的精灵拍档"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet"/>
   <style>
-    /* ===== CSS 变量 & 全局重置 ===== */
+    /* ===== 变量 ===== */
     :root {
-      --sky: #5bc8f5;
-      --sky-dark: #2a9fd6;
-      --grass: #4caf50;
-      --grass-dark: #2e7d32;
-      --sun: #ffd600;
-      --dirt: #a1887f;
-      --white: #fffde7;
-      --pixel-border: 3px solid #222;
-      --pixel-shadow: 4px 4px 0 #222;
-      --radius: 0px; /* 故意方角，像素风 */
-      --font-pixel: 'Press Start 2P', monospace;
-      --font-body: 'Noto Sans SC', 'ZCOOL XiaoWei', sans-serif;
+      --sky:#5bc8f5; --grass:#4caf50; --grass-dark:#2e7d32;
+      --sun:#ffd600; --cream:#fffde7;
+      --pb:3px solid #222; --ps:4px 4px 0 #222;
+      --fp:'Press Start 2P',monospace;
+      --fb:'Noto Sans SC',sans-serif;
     }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
     body {
-      font-family: var(--font-body);
-      background: var(--sky);
-      background-image:
-        /* 像素云朵 */
-        radial-gradient(ellipse 60px 30px at 15% 20%, rgba(255,255,255,0.8) 50%, transparent 51%),
-        radial-gradient(ellipse 40px 25px at 20% 17%, rgba(255,255,255,0.8) 50%, transparent 51%),
-        radial-gradient(ellipse 50px 25px at 12% 22%, rgba(255,255,255,0.8) 50%, transparent 51%),
-        radial-gradient(ellipse 70px 30px at 70% 10%, rgba(255,255,255,0.8) 50%, transparent 51%),
-        radial-gradient(ellipse 45px 25px at 78% 7%, rgba(255,255,255,0.8) 50%, transparent 51%),
-        radial-gradient(ellipse 55px 28px at 65% 12%, rgba(255,255,255,0.8) 50%, transparent 51%),
-        /* 背景渐变 */
-        linear-gradient(180deg, #87ceeb 0%, #5bc8f5 40%, #4caf50 40%, #388e3c 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 16px 60px;
-      position: relative;
-      overflow-x: hidden;
+      font-family:var(--fb);
+      background:
+        radial-gradient(ellipse 65px 32px at 14% 17%,rgba(255,255,255,.82) 50%,transparent 51%),
+        radial-gradient(ellipse 42px 24px at 22% 14%,rgba(255,255,255,.82) 50%,transparent 51%),
+        radial-gradient(ellipse 72px 32px at 68% 9%,rgba(255,255,255,.82) 50%,transparent 51%),
+        radial-gradient(ellipse 48px 26px at 78% 6%,rgba(255,255,255,.82) 50%,transparent 51%),
+        linear-gradient(180deg,#87ceeb 0%,#5bc8f5 38%,#4caf50 38%,#388e3c 100%);
+      min-height:100vh;
+      display:flex; flex-direction:column; align-items:center;
+      padding:20px 16px 72px;
+      overflow-x:hidden;
     }
-
-    /* 地面装饰 */
     body::after {
-      content: '🌸 🌿 🌻 🍀 🌸 🌿 🌻 🍀 🌸 🌿 🌻 🍀 🌸 🌿 🌻 🍀 🌸 🌿 🌻 🍀';
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: #2e7d32;
-      font-size: 20px;
-      padding: 4px 0;
-      text-align: center;
-      letter-spacing: 4px;
-      pointer-events: none;
-      z-index: 0;
-      white-space: nowrap;
-      overflow: hidden;
+      content:'🌸 🌿 🌻 🍀 🌸 🌿 🌻 🍀 🌸 🌿 🌻 🍀 🌸 🌿 🌻 🍀';
+      position:fixed; bottom:0; left:0; width:100%;
+      background:#2e7d32; font-size:18px; padding:5px 0;
+      text-align:center; letter-spacing:6px;
+      pointer-events:none; z-index:0;
+      white-space:nowrap; overflow:hidden;
     }
 
-    /* ===== 标题区域 ===== */
-    .site-header {
-      text-align: center;
-      margin-bottom: 24px;
-      position: relative;
-      z-index: 1;
+    /* ===== 顶部标题 ===== */
+    .site-header{text-align:center;margin-bottom:20px;position:relative;z-index:1}
+    .badge{
+      display:inline-block; background:#222; color:var(--sun);
+      font-family:var(--fp); font-size:7px;
+      padding:4px 10px; margin-bottom:10px;
+      border:2px solid var(--sun); letter-spacing:1px;
     }
+    .site-header h1{
+      font-family:var(--fp); font-size:clamp(10px,3vw,17px);
+      color:#fff; line-height:1.9; margin-bottom:6px;
+      text-shadow:2px 2px 0 #222,-1px -1px 0 #222,1px -1px 0 #222,-1px 1px 0 #222;
+    }
+    .site-header .sub{font-size:13px;color:#fff;text-shadow:1px 1px 0 #333;font-weight:700}
 
-    .site-header .badge {
-      display: inline-block;
-      background: #222;
-      color: var(--sun);
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      padding: 4px 10px;
-      margin-bottom: 10px;
-      letter-spacing: 1px;
-      border: 2px solid var(--sun);
-    }
-
-    .site-header h1 {
-      font-family: var(--font-pixel);
-      font-size: clamp(10px, 3vw, 18px);
-      color: #fff;
-      text-shadow:
-        2px 2px 0 #222,
-        -1px -1px 0 #222,
-        1px -1px 0 #222,
-        -1px 1px 0 #222;
-      line-height: 1.8;
-      margin-bottom: 6px;
-    }
-
-    .site-header .sub {
-      font-size: 13px;
-      color: #fff;
-      text-shadow: 1px 1px 0 #333;
-      font-weight: 700;
-    }
-
-    /* ===== 主容器 ===== */
-    .container {
-      width: 100%;
-      max-width: 640px;
-      position: relative;
-      z-index: 1;
-    }
+    /* ===== 容器 ===== */
+    .container{width:100%;max-width:640px;position:relative;z-index:1}
 
     /* ===== 像素卡片 ===== */
-    .card {
-      background: var(--white);
-      border: var(--pixel-border);
-      box-shadow: var(--pixel-shadow);
-      padding: 24px;
-      position: relative;
+    .card{
+      background:var(--cream); border:var(--pb);
+      box-shadow:var(--ps); padding:24px; position:relative;
     }
-
-    /* 卡片顶部彩色条纹 */
-    .card::before {
-      content: '';
-      display: block;
-      height: 6px;
-      background: repeating-linear-gradient(
-        90deg,
-        #f44336 0 20px,
-        #ff9800 20px 40px,
-        #ffd600 40px 60px,
-        #4caf50 60px 80px,
-        #2196f3 80px 100px,
-        #9c27b0 100px 120px
-      );
-      margin: -24px -24px 20px -24px;
+    .card::before{
+      content:''; display:block; height:6px;
+      background:repeating-linear-gradient(90deg,
+        #f44336 0 20px,#ff9800 20px 40px,#ffd600 40px 60px,
+        #4caf50 60px 80px,#2196f3 80px 100px,#9c27b0 100px 120px);
+      margin:-24px -24px 20px -24px;
     }
 
     /* ===== 开始页 ===== */
-    #page-start {
-      animation: fadeIn 0.4s ease;
+    #page-start{animation:fadeIn .4s ease}
+    .start-title{
+      font-family:var(--fp); font-size:clamp(9px,2.5vw,13px);
+      color:#222; line-height:2.2; text-align:center; margin-bottom:14px;
     }
-
-    .start-title {
-      font-family: var(--font-pixel);
-      font-size: clamp(9px, 2.5vw, 14px);
-      color: #222;
-      line-height: 2;
-      text-align: center;
-      margin-bottom: 16px;
+    .start-sprite-row{
+      display:flex; justify-content:center; gap:8px;
+      flex-wrap:wrap; margin:14px 0; font-size:26px;
     }
-
-    .start-sprite-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 16px 0;
-      font-size: 28px;
+    .bounce{animation:bounce 1.2s infinite}
+    .start-desc{font-size:14px;color:#444;line-height:1.9;text-align:center;margin-bottom:18px}
+    .disclaimer{
+      background:#222; color:var(--sun);
+      font-family:var(--fp); font-size:7px;
+      padding:8px; text-align:center;
+      line-height:2; margin-bottom:18px;
+      border:2px dashed var(--sun);
     }
-
-    .start-desc {
-      font-size: 14px;
-      color: #444;
-      line-height: 1.8;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .disclaimer {
-      background: #222;
-      color: var(--sun);
-      font-family: var(--font-pixel);
-      font-size: 7px;
-      padding: 8px;
-      text-align: center;
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .start-rules {
-      background: #e3f2fd;
-      border: 2px solid #1976d2;
-      padding: 12px 16px;
-      font-size: 13px;
-      color: #333;
-      line-height: 1.9;
-      margin-bottom: 20px;
+    .start-rules{
+      background:#e3f2fd; border:2px solid #1976d2;
+      padding:12px 16px; font-size:13px;
+      color:#333; line-height:2; margin-bottom:20px;
     }
 
     /* ===== 按钮 ===== */
-    .btn {
-      display: block;
-      width: 100%;
-      background: #222;
-      color: var(--sun);
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      border: 3px solid var(--sun);
-      padding: 14px 20px;
-      cursor: pointer;
-      text-align: center;
-      letter-spacing: 1px;
-      transition: transform 0.1s, box-shadow 0.1s;
-      box-shadow: 4px 4px 0 var(--sun);
-      text-transform: none;
-      line-height: 1.6;
+    .btn{
+      display:block; width:100%;
+      background:#222; color:var(--sun);
+      font-family:var(--fp); font-size:9px;
+      border:3px solid var(--sun);
+      padding:14px 20px; cursor:pointer;
+      text-align:center; letter-spacing:1px; line-height:1.7;
+      transition:transform .1s,box-shadow .1s;
+      box-shadow:4px 4px 0 var(--sun);
     }
-
-    .btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--sun);
+    .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sun)}
+    .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sun)}
+    .btn.green{
+      background:var(--grass-dark);color:#fff;
+      border-color:#fff;box-shadow:4px 4px 0 #1b5e20;
     }
-
-    .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--sun);
-    }
-
-    .btn.green {
-      background: var(--grass-dark);
-      color: #fff;
-      border-color: #fff;
-      box-shadow: 4px 4px 0 #1b5e20;
-    }
-    .btn.green:hover { box-shadow: 6px 6px 0 #1b5e20; }
-    .btn.green:active { box-shadow: 2px 2px 0 #1b5e20; }
+    .btn.green:hover{box-shadow:6px 6px 0 #1b5e20}
+    .btn.green:active{box-shadow:2px 2px 0 #1b5e20}
 
     /* ===== 进度条 ===== */
-    .progress-bar-wrap {
-      margin-bottom: 16px;
+    .progress-bar-wrap{margin-bottom:16px}
+    .progress-label{
+      font-family:var(--fp);font-size:7px;color:#555;
+      margin-bottom:6px;display:flex;justify-content:space-between;
+    }
+    .progress-bar{height:14px;background:#ddd;border:2px solid #222;overflow:hidden}
+    .progress-fill{
+      height:100%;
+      background:repeating-linear-gradient(90deg,
+        var(--grass) 0,var(--grass) 8px,
+        var(--grass-dark) 8px,var(--grass-dark) 16px);
+      transition:width .4s ease;
     }
 
-    .progress-label {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      color: #555;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
+    /* ===== 题目 ===== */
+    #page-quiz{animation:fadeIn .3s ease}
+    .question-num{font-family:var(--fp);font-size:8px;color:#888;margin-bottom:10px}
+    .question-text{font-size:16px;font-weight:700;color:#222;line-height:1.7;margin-bottom:20px}
+    .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:420px){.options-grid{grid-template-columns:1fr}}
+    .option-btn{
+      background:#fff;border:2px solid #222;box-shadow:3px 3px 0 #222;
+      padding:12px 10px;font-size:13px;font-family:var(--fb);
+      color:#222;cursor:pointer;text-align:left;line-height:1.5;
+      transition:background .15s,transform .1s,box-shadow .1s;
+    }
+    .option-btn:hover{background:var(--sun);transform:translate(-1px,-1px);box-shadow:4px 4px 0 #222}
+    .option-btn:active,.option-btn.selected{
+      background:var(--grass);color:#fff;
+      transform:translate(2px,2px);box-shadow:1px 1px 0 #222;
+    }
+    .option-letter{font-family:var(--fp);font-size:7px;display:block;color:#888;margin-bottom:4px}
+    .option-btn.selected .option-letter{color:rgba(255,255,255,.7)}
+
+    /* ===== loading ===== */
+    #page-loading{text-align:center;padding:40px 0}
+    #page-loading .dot-row{
+      font-family:var(--fp);font-size:10px;
+      color:var(--grass-dark);animation:blink 1s infinite;
+    }
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+    /* ===================================================
+       结果页 — 全新设计
+    =================================================== */
+    #page-result{animation:slideUp .5s ease}
+
+    /* 顶部：精灵图 + 名称 */
+    .res-hero{
+      text-align:center;
+      padding:20px 0 16px;
+      position:relative;
+    }
+    .res-eyebrow{
+      font-family:var(--fp);font-size:7px;
+      color:#888;letter-spacing:3px;margin-bottom:10px;
+    }
+    .res-sprite-img{
+      width:130px;height:130px;
+      margin:0 auto 12px;
+      border:var(--pb);box-shadow:var(--ps);
+      background:#fff;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .res-sprite-img img{width:100%;height:100%;object-fit:contain}
+    .res-sprite-img .fallback-emoji{font-size:64px}
+    .res-name{
+      font-family:var(--fp);
+      font-size:clamp(12px,4vw,19px);
+      color:#222;text-shadow:2px 2px 0 #bbb;
+      line-height:1.7;margin-bottom:6px;
+    }
+    .res-attr-badge{
+      display:inline-block;
+      font-family:var(--fp);font-size:8px;
+      padding:4px 14px;border:2px solid #222;
+      background:#222;color:var(--sun);
+      margin-bottom:6px;
+    }
+    .res-tag{
+      display:inline-block;border:2px dashed #555;
+      padding:3px 12px;font-size:12px;
+      color:#555;font-weight:700;margin-bottom:0;
     }
 
-    .progress-bar {
-      height: 14px;
-      background: #ddd;
-      border: 2px solid #222;
-      position: relative;
-      overflow: hidden;
+    /* 共鸣指数条 */
+    .res-resonance{
+      background:#111;border:2px solid #333;
+      padding:14px 16px;margin:16px 0;
+      font-family:var(--fp);
+    }
+    .res-resonance-label{
+      font-size:7px;color:#888;
+      display:flex;justify-content:space-between;
+      margin-bottom:8px;letter-spacing:1px;
+    }
+    .res-resonance-bar{
+      height:16px;background:#333;border:1px solid #555;
+      overflow:hidden;position:relative;
+    }
+    .res-resonance-fill{
+      height:100%;
+      background:repeating-linear-gradient(90deg,
+        #0f0 0,#0f0 6px,#050 6px,#050 12px);
+      transition:width 1s ease;
+    }
+    .res-resonance-pct{
+      font-size:10px;color:#0f0;text-align:right;
+      margin-top:6px;letter-spacing:1px;
     }
 
-    .progress-fill {
-      height: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--grass) 0,
-        var(--grass) 8px,
-        var(--grass-dark) 8px,
-        var(--grass-dark) 16px
-      );
-      transition: width 0.4s ease;
+    /* 人格解读 */
+    .res-section-title{
+      font-family:var(--fp);font-size:8px;
+      color:#222;padding:8px 0 8px;
+      border-bottom:2px solid #222;margin-bottom:12px;
+      letter-spacing:1px;
+    }
+    .res-desc{
+      font-size:14px;line-height:2;color:#333;
+      margin-bottom:20px;
     }
 
-    /* ===== 题目卡 ===== */
-    .question-num {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      color: #888;
-      margin-bottom: 10px;
+    /* 五维雷达数值 */
+    .res-dims{margin-bottom:20px}
+    .dim-row{
+      display:flex;align-items:center;
+      gap:10px;margin-bottom:10px;
+    }
+    .dim-label{
+      font-family:var(--fp);font-size:7px;
+      color:#444;width:80px;flex-shrink:0;
+      line-height:1.6;
+    }
+    .dim-bar-wrap{flex:1;background:#ddd;border:2px solid #222;height:12px;overflow:hidden}
+    .dim-bar-fill{
+      height:100%;
+      transition:width 1.2s ease;
+    }
+    .dim-score{
+      font-family:var(--fp);font-size:7px;
+      color:#222;width:36px;text-align:right;flex-shrink:0;
     }
 
-    .question-text {
-      font-size: 16px;
-      font-weight: 700;
-      color: #222;
-      line-height: 1.7;
-      margin-bottom: 20px;
+    /* 能力标签云 */
+    .res-tags{
+      display:flex;flex-wrap:wrap;gap:8px;
+      margin-bottom:20px;
+    }
+    .res-chip{
+      background:#222;color:#fff;
+      font-size:12px;padding:4px 10px;
+      border:2px solid #444;
+      font-weight:700;
+    }
+    .res-chip.hi{background:var(--grass-dark);border-color:var(--grass)}
+    .res-chip.lo{background:#888;border-color:#aaa}
+
+    /* 总结一句话 */
+    .res-motto{
+      background:#222;color:var(--sun);
+      font-family:var(--fp);font-size:8px;
+      padding:14px 16px;line-height:2;
+      margin-bottom:20px;border:2px solid var(--sun);
+      text-align:center;
     }
 
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    /* 分享文案框 */
+    .res-share-box{
+      background:#f5f5f5;border:2px dashed #999;
+      padding:12px 14px;font-size:13px;
+      color:#444;line-height:1.9;margin-bottom:16px;
     }
 
-    @media (max-width: 420px) {
-      .options-grid { grid-template-columns: 1fr; }
+    .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:360px){.btn-row{grid-template-columns:1fr}}
+
+    /* 属性主题色（顶边条） */
+    .theme-light  {border-top:8px solid #ffd600!important}
+    .theme-grass  {border-top:8px solid #4caf50!important}
+    .theme-fire   {border-top:8px solid #f44336!important}
+    .theme-water  {border-top:8px solid #2196f3!important}
+    .theme-normal {border-top:8px solid #9e9e9e!important}
+    .theme-elec   {border-top:8px solid #ffeb3b!important}
+    .theme-mech   {border-top:8px solid #90a4ae!important}
+
+    /* 底部标语 */
+    .bottom-tagline{
+      margin-top:18px;text-align:center;
+      font-family:var(--fp);font-size:7px;
+      color:rgba(255,255,255,.85);
+      text-shadow:1px 1px 0 #333;
+      line-height:2;z-index:1;position:relative;
     }
 
-    .option-btn {
-      background: #fff;
-      border: 2px solid #222;
-      box-shadow: 3px 3px 0 #222;
-      padding: 12px 10px;
-      font-size: 13px;
-      font-family: var(--font-body);
-      color: #222;
-      cursor: pointer;
-      text-align: left;
-      line-height: 1.5;
-      transition: background 0.15s, transform 0.1s, box-shadow 0.1s;
+    /* 复制提示 */
+    .copy-toast{
+      display:none;position:fixed;top:20px;left:50%;
+      transform:translateX(-50%);
+      background:#222;color:var(--sun);
+      font-family:var(--fp);font-size:8px;
+      padding:10px 18px;border:2px solid var(--sun);z-index:999;
     }
+    .copy-toast.show{display:block;animation:fadeIn .2s}
 
-    .option-btn:hover {
-      background: var(--sun);
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 #222;
-    }
+    /* 动画 */
+    @keyframes fadeIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+    @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
-    .option-btn:active, .option-btn.selected {
-      background: var(--grass);
-      color: #fff;
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #222;
-    }
-
-    .option-letter {
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      display: block;
-      color: #888;
-      margin-bottom: 4px;
-    }
-
-    .option-btn.selected .option-letter { color: rgba(255,255,255,0.7); }
-
-    /* ===== 结果页 ===== */
-    #page-result {
-      animation: slideUp 0.5s ease;
-    }
-
-    .result-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .result-title-label {
-      font-family: var(--font-pixel);
-      font-size: 7px;
-      color: #888;
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
-
-    .result-sprite-name {
-      font-family: var(--font-pixel);
-      font-size: clamp(12px, 4vw, 20px);
-      color: #222;
-      text-shadow: 2px 2px 0 #bbb;
-      margin-bottom: 6px;
-      line-height: 1.6;
-    }
-
-    /* 精灵图占位 */
-    .sprite-placeholder {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: var(--pixel-border);
-      box-shadow: var(--pixel-shadow);
-      font-size: 60px;
-      position: relative;
-      background: #fff;
-    }
-
-    .sprite-placeholder .img-note {
-      position: absolute;
-      bottom: -22px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 10px;
-      color: #888;
-      white-space: nowrap;
-      font-family: var(--font-pixel);
-    }
-
-    .match-pct {
-      display: inline-block;
-      background: #222;
-      color: #0f0;
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      padding: 4px 12px;
-      border: 2px solid #0f0;
-      margin-top: 28px;
-      margin-bottom: 12px;
-    }
-
-    .result-tag {
-      display: inline-block;
-      border: 2px dashed #222;
-      padding: 4px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #444;
-      margin-bottom: 16px;
-    }
-
-    .result-desc {
-      background: #f9f9e8;
-      border-left: 4px solid var(--grass);
-      padding: 14px 16px;
-      font-size: 14px;
-      line-height: 1.9;
-      color: #333;
-      margin-bottom: 16px;
-    }
-
-    .share-text-box {
-      background: #222;
-      color: #afffaf;
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      padding: 12px;
-      line-height: 2;
-      margin-bottom: 16px;
-      border: 2px solid #afffaf;
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 360px) {
-      .btn-row { grid-template-columns: 1fr; }
-    }
-
-    /* ===== 随机 SBTI 标语 ===== */
-    .sbti-tagline {
-      margin-top: 20px;
-      text-align: center;
-      font-family: var(--font-pixel);
-      font-size: 7px;
-      color: rgba(255,255,255,0.8);
-      text-shadow: 1px 1px 0 #333;
-      line-height: 2;
-      z-index: 1;
-      position: relative;
-    }
-
-    /* ===== 动画 ===== */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .bounce { animation: bounce 1.2s infinite; }
-
-    /* ===== 属性颜色主题（结果页背景）===== */
-    .theme-light  { --card-accent: #ffd600; border-top: 8px solid #ffd600 !important; }
-    .theme-grass  { --card-accent: #4caf50; border-top: 8px solid #4caf50 !important; }
-    .theme-fire   { --card-accent: #f44336; border-top: 8px solid #f44336 !important; }
-    .theme-water  { --card-accent: #2196f3; border-top: 8px solid #2196f3 !important; }
-    .theme-normal { --card-accent: #9e9e9e; border-top: 8px solid #9e9e9e !important; }
-    .theme-elec   { --card-accent: #ffeb3b; border-top: 8px solid #ffeb3b !important; }
-    .theme-ice    { --card-accent: #b3e5fc; border-top: 8px solid #b3e5fc !important; }
-
-    /* 分享提示 */
-    .copy-toast {
-      display: none;
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #222;
-      color: var(--sun);
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      padding: 10px 18px;
-      border: 2px solid var(--sun);
-      z-index: 999;
-    }
-
-    .copy-toast.show { display: block; animation: fadeIn 0.2s; }
-
-    /* loading 动画 */
-    #page-loading {
-      text-align: center;
-      padding: 40px 0;
-    }
-    #page-loading .dot-row {
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      color: var(--grass-dark);
-      animation: blink 1s infinite;
-    }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
-
-    /* 隐藏页面 */
-    .page { display: none; }
-    .page.active { display: block; }
+    .page{display:none}
+    .page.active{display:block}
   </style>
 </head>
 <body>
 
-  <!-- 顶部标题 -->
-  <header class="site-header">
-    <div class="badge">★ LKSBTI v2.5.0 ★</div>
-    <h1>洛克王国<br/>精灵人格测试</h1>
-    <p class="sub">⚔️ 你到底是哪只精灵？科学测定（雾）</p>
-  </header>
+<header class="site-header">
+  <div class="badge">★ 洛克王国精灵档案局 ★</div>
+  <h1>洛克王国<br/>精灵人格测试</h1>
+  <p class="sub">⚔️ 找到你命中注定的精灵拍档</p>
+</header>
 
-  <!-- 主容器 -->
-  <div class="container">
+<div class="container">
 
-    <!-- ======== 开始页 ======== -->
-    <div id="page-start" class="page active card">
-      <p class="start-title">欢迎来到<br/>洛克王国 · SBTI测试</p>
-
-      <div class="start-sprite-row bounce">
-        🌟 🐱 🔥 💧 😴 ⚡ 🌿 ❄️ 🐕 🐸
-      </div>
-
-      <p class="start-desc">
-        共 <strong>25 道</strong>不靠谱的测试题<br/>
-        完成后匹配你命中注定的洛克精灵<br/>
-        <small>⚠️ 无法返回，无法跳题，敢不敢？</small>
-      </p>
-
-      <div class="disclaimer">
-        ⚠ 本测试纯属娱乐 · 认真你就输了<br/>
-        由 100% 不靠谱 AI 生成 · 概不负责
-      </div>
-
-      <div class="start-rules">
-        📋 <strong>规则：</strong><br/>
-        · 25 题，5大维度，点选后自动下一题<br/>
-        · 不能返回，不能跳题<br/>
-        · 结果可能与你想象中完全不同<br/>
-        · 重测直到满意为止，我们不评判
-      </div>
-
-      <button class="btn" onclick="startQuiz()">
-        🎮 开始测试！不后悔的那种
-      </button>
+  <!-- ======== 开始页 ======== -->
+  <div id="page-start" class="page active card">
+    <p class="start-title">欢迎来到<br/>精灵人格档案局</p>
+    <div class="start-sprite-row bounce">🪽 ⭐ 🌿 🐕 🤖 ⚡ 🦈 🔥 🐱 💧</div>
+    <p class="start-desc">
+      共 <strong>25 道</strong>精准测定题目<br/>
+      系统将为你匹配专属精灵人格档案<br/>
+      <small>⚠️ 无法返回 · 无法跳题 · 后果自负</small>
+    </p>
+    <div class="disclaimer">
+      ⚠ 本测试基于精灵共鸣波动理论<br/>
+      结果仅供娱乐 · 认真你就赢了（也可能输了）
     </div>
-
-    <!-- ======== 题目页 ======== -->
-    <div id="page-quiz" class="page card">
-      <div class="progress-bar-wrap">
-        <div class="progress-label">
-          <span id="q-label">第 1 / 25 题</span>
-          <span id="q-dim-label">第一部分</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
-        </div>
-      </div>
-
-      <p class="question-num" id="q-num">Q01</p>
-      <p class="question-text" id="q-text"></p>
-      <div class="options-grid" id="options-grid"></div>
+    <div class="start-rules">
+      📋 <strong>测试须知：</strong><br/>
+      · 共 25 题，5 大维度，选完自动跳下一题<br/>
+      · 不能返回，不能跳题（精灵不给后悔药）<br/>
+      · 结果若不满意，可无限重测直到满意<br/>
+      · 请相信第一反应，它往往最诚实
     </div>
-
-    <!-- ======== 计算中 ======== -->
-    <div id="page-loading" class="page card">
-      <p style="font-family:var(--font-pixel);font-size:10px;text-align:center;margin-bottom:20px;">
-        精灵数据库检索中...
-      </p>
-      <div class="dot-row">▓▓▓▓▓▓▓▓░░ 80%</div>
-      <p style="font-size:13px;color:#666;text-align:center;margin-top:16px;">
-        正在和 10 只精灵进行灵魂碰撞...
-      </p>
-    </div>
-
-    <!-- ======== 结果页 ======== -->
-    <div id="page-result" class="page card">
-      <div class="result-header">
-        <p class="result-title-label">你的精灵人格是</p>
-        <div class="sprite-placeholder" id="result-sprite-icon">
-          <span id="result-emoji">🌟</span>
-          <span class="img-note">此处可放精灵图</span>
-        </div>
-        <p class="result-sprite-name" id="result-name">迪莫</p>
-        <div class="match-pct" id="result-pct">匹配度：96%</div><br/>
-        <div class="result-tag" id="result-tag">🏷️ 阳光版迪莫</div>
-      </div>
-
-      <div class="result-desc" id="result-desc">
-        你是宇宙级别的小太阳！
-      </div>
-
-      <div class="share-text-box" id="result-share-box">
-        分享文案加载中...
-      </div>
-
-      <div class="btn-row">
-        <button class="btn" onclick="copyShareText()">📋 复制分享文案</button>
-        <button class="btn green" onclick="restartQuiz()">🔄 重新测试</button>
-      </div>
-    </div>
-
-  </div><!-- /container -->
-
-  <!-- 随机标语 -->
-  <p class="sbti-tagline" id="sbti-tagline"></p>
-
-  <!-- 复制提示 -->
-  <div class="copy-toast" id="copy-toast">✅ 已复制到剪贴板！快去分享吧！</div>
-
-
-  <script>
-    // ============================================================
-    //  数据区：精灵、维度权重、题目
-    // ============================================================
-
-    /**
-     * 精灵数据
-     * scores 对象：代表五个维度 E(外向)/I(内向), F(感性)/T(理性),
-     *               P(佛系)/J(计划), O(乐观)/D(悲观), W(热情)/C(冷静)
-     * 分值越高表示该维度倾向越强
-     */
-    const SPRITES = [
-      {
-        id: 'liao',
-        name: '里奥',
-        attr: '翼系',
-        emoji: '🪽',
-        image: 'images/liao.jpg', // 本地jpg格式图片
-        theme: 'theme-light',
-        tag: '翼系精灵王幼体·守护天使',
-        keywords: { F:5, E:3, O:4, W:3, P:2 },
-        desc: `你是翼系精灵王里奥，温柔勇敢的守护天使。<br/>
-        你的性格如同清晨的阳光，温暖而不刺眼，总是把同伴的安危放在第一位。<br/>
-        你愿意为了保护他人挺身而出，即使面对强大的敌人也不会退缩。<br/>
-        你的纯真善良像春风一样感染着周围的人，让每个人都感受到温暖。<br/>
-        虽然有时会有些胆小保守，但在关键时刻总能展现出惊人的勇气和决心。<br/>
-        你是团队中的守护者，用翅膀为伙伴撑起一片安全的天空，<br/>
-        你的存在让团队充满了安全感和凝聚力，是大家最信赖的依靠🪽`,
-        shareQuip: '我测出了洛克王国翼系精灵王里奥！温柔勇敢，守护同伴✨ 你呢？'
-      },
-      {
-        id: 'fenfenxing',
-        name: '粉粉星',
-        attr: '光系',
-        emoji: '⭐',
-        image: 'images/fenfenxing.jpg', // 本地jpg格式图片
-        theme: 'theme-light',
-        tag: '星光治愈·软萌舞者',
-        keywords: { F:5, I:3, P:3, O:4, W:2 },
-        desc: `你是粉粉星，软萌可爱的星光治愈师。<br/>
-        你的性格如同闪烁的星光，温柔而明亮，总是用自己的方式为周围的人带来快乐。<br/>
-        你喜欢跳舞，每一个动作都充满了活力和感染力，<br/>
-        你的星光魔法能治愈人们的心灵创伤，让烦恼烟消云散。<br/>
-        虽然有些害羞，但你的温暖笑容如同阳光般灿烂，能融化所有的负面情绪。<br/>
-        你喜欢和朋友们抱团取暖，是团队中的开心果，<br/>
-        你的存在让周围的世界变得更加美好，如同夜空中最亮的星⭐`,
-        shareQuip: '我是洛克王国粉粉星！软萌治愈，爱跳舞的星光精灵⭐ 你是哪只精灵？'
-      },
-      {
-        id: 'qiliye',
-        name: '奇丽叶',
-        attr: '草系',
-        emoji: '🌿',
-        image: 'images/qiliye.jpg', // 本地jpg格式图片
-        theme: 'theme-grass',
-        tag: '草地守护者·温和治愈',
-        keywords: { F:4, I:4, P:3, O:3, W:2 },
-        desc: `你是奇丽叶，温和治愈的草地守护者。<br/>
-        你的性格如同广阔的草地，包容而沉稳，总是默默地守护着周围的生命。<br/>
-        你安静内敛，不喜欢张扬，但你的存在让周围的人感到安心。<br/>
-        你像大地一样包容万物，滋养着身边的每一个生命，<br/>
-        你的坚韧让你在困难面前永不放弃，如同小草在风雨中依然顽强生长。<br/>
-        虽然平时低调，但你的存在是团队最可靠的后盾，<br/>
-        你用自己的方式守护着所爱的一切，如同草地守护着每一朵小花🌿`,
-        shareQuip: '我是洛克王国奇丽叶！温和治愈，守护草地的绿色精灵🌿 你呢？'
-      },
-      {
-        id: 'yinsujian',
-        name: '音速犬',
-        attr: '火系',
-        emoji: '🐕',
-        image: 'images/yinsujian.jpg', // 本地jpg格式图片
-        theme: 'theme-fire',
-        tag: '热血护主·爆发力强',
-        keywords: { E:5, W:5, O:4, T:3, P:1 },
-        desc: `你是音速犬，热血好战的忠诚伙伴。<br/>
-        你的性格如同燃烧的火焰，热情而充满活力，总是充满干劲。<br/>
-        你性格急躁，行动力超强，总是第一个冲在前面，<br/>
-        对主人的忠诚日月可鉴，愿意为了保护重要的人付出一切，<br/>
-        你的爆发力让敌人闻风丧胆，如同闪电般迅速出击。<br/>
-        你是团队中的先锋，用速度和力量守护着大家，<br/>
-        你的存在让团队充满了斗志和勇气，是大家最信赖的战友🐕`,
-        shareQuip: '我是洛克王国音速犬！热血忠诚，爆发力强的火系精灵🐕 你呢？'
-      },
-      {
-        id: 'jixiefangfang',
-        name: '机械方方',
-        attr: '机械系',
-        emoji: '🤖',
-        image: 'images/jixiefangfang.jpg', // 本地jpg格式图片
-        theme: 'theme-normal',
-        tag: '憨厚耿直·可靠机械',
-        keywords: { T:4, J:4, E:3, O:3, W:2 },
-        desc: `你是机械方方，憨厚耿直的机械精灵。<br/>
-        你的性格如同精密的机器，可靠而踏实，总是按照既定的轨迹前行。<br/>
-        你可靠踏实，像机器一样精准地完成每一项任务，<br/>
-        虽然有点木讷，但你的真诚和责任感让所有人都信任你，<br/>
-        你做事有条理，注重细节，总是能把事情做得井井有条。<br/>
-        你是团队中的坚实后盾，用机械的力量守护着大家，<br/>
-        你的存在让团队充满了安全感，是大家最信赖的伙伴🤖`,
-        shareQuip: '我是洛克王国机械方方！憨厚耿直，可靠的机械精灵🤖 你呢？'
-      },
-      {
-        id: 'late',
-        name: '拉特',
-        attr: '电系',
-        emoji: '⚡',
-        image: 'images/late.jpg', // 本地jpg格式图片
-        theme: 'theme-elec',
-        tag: '电系王者·傲娇暴躁',
-        keywords: { E:4, W:4, O:3, T:3, P:2 },
-        desc: `你是拉特，傲娇暴躁的电系王者。<br/>
-        你的性格如同闪电，强大而傲慢，总是散发着王者的气息。<br/>
-        你好胜心强，不服输，总是想证明自己的实力，<br/>
-        虽然有些暴躁，但你的实力和领导力让大家信服，<br/>
-        你有着强烈的自尊心，不容许自己失败，<br/>
-        你是团队中的核心，用雷电的力量带领大家前进，<br/>
-        你的存在让团队充满了战斗力，是大家最尊敬的领导者⚡`,
-        shareQuip: '我是洛克王国拉特！傲娇暴躁，电系王者的酷拉幼体⚡ 你呢？'
-      },
-      {
-        id: 'fenglingsha',
-        name: '风铃鲨',
-        attr: '水系',
-        emoji: '🦈',
-        image: 'images/fenglingsha.jpg', // 本地jpg格式图片
-        theme: 'theme-water',
-        tag: '呆萌嗜睡·软萌泡泡',
-        keywords: { P:4, I:3, F:3, O:3, W:1 },
-        desc: `你是风铃鲨，呆萌嗜睡的水系精灵。<br/>
-        你的性格如同温暖的海水，温顺而慵懒，总是散发着可爱的气息。<br/>
-        你喜欢睡觉，爱吐泡泡，性格温顺，<br/>
-        虽然看起来有点呆呆的，但你的可爱让所有人都喜欢，<br/>
-        你总是能在不经意间带给大家欢乐，是团队中的开心果，<br/>
-        你用泡泡为大家带来欢乐，如同海洋中的精灵，<br/>
-        你的存在让团队充满了轻松和愉悦的氛围🦈`,
-        shareQuip: '我是洛克王国风铃鲨！呆萌嗜睡，爱吐泡泡的水系精灵🦈 你呢？'
-      },
-      {
-        id: 'huoshen',
-        name: '火神',
-        attr: '火系',
-        emoji: '🔥',
-        image: 'images/huoshen.jpg', // 本地jpg格式图片
-        theme: 'theme-fire',
-        tag: '脑子进水版火神·冲就完了',
-        keywords: { E:4, F:3, O:4, P:2, W:5 },
-        desc: `你的人格是炽烈的火神。<br/>
-        你的性格如同燃烧的火焰，热烈而充满激情，总是充满干劲。<br/>
-        遇事不决，先干一架再说（比喻意义上的），你相信行动胜于思考。<br/>
-        你不是不讲逻辑，你只是觉得逻辑耽误时间，效率才是关键。<br/>
-        讲义气是你的核心资产，"哥们的事就是我的事"说得掷地有声，<br/>
-        你总是第一个站出来为朋友出头，不计较个人得失。<br/>
-        缺点：冲动可能导致一些事后复盘会议，而且你是主角。<br/>
-        建议：在"冲"之前默数三秒——当然，大概率你还是会冲🔥`,
-        shareQuip: '我是洛克王国火神人格！不服就干，冲就完了🔥 你呢？'
-      },
-      {
-        id: 'molikat',
-        name: '魔力猫',
-        attr: '草系',
-        emoji: '🐱',
-        image: 'images/molikat.jpg', // 本地jpg格式图片
-        theme: 'theme-grass',
-        tag: '吗喽版魔力猫·佛中佛',
-        keywords: { I:3, F:4, P:4, O:3, W:2 },
-        desc: `你是一只草系佛系魔力猫。<br/>
-        你的性格如同慵懒的阳光，温暖而随性，总是散发着悠闲的气息。<br/>
-        人生最高理想：一片阳光、一张毯子、一盘不知什么口味的猫粮，<br/>
-        你追求简单而舒适的生活，不喜欢复杂的事情。<br/>
-        平时躺得比谁都平，但朋友出事了，你会从毯子里猛地弹起来，<br/>
-        你的名言是"随便""都行""听你的"，但你内心深处有自己的坚持，只是懒得解释。<br/>
-        你看似慵懒，实则内心坚定，只是不喜欢表现出来。<br/>
-        警告：长期佛系可能导致旁人误以为你是空气，但你其实只是在蓄力。`,
-        shareQuip: '我是洛克王国魔力猫人格，最大愿望是晒太阳睡觉🐱 你是哪只精灵？'
-      },
-      {
-        id: 'dimo',
-        name: '迪莫',
-        attr: '光系',
-        emoji: '🌟',
-        image: 'images/dimo.jpg', // 本地jpg格式图片
-        theme: 'theme-light',
-        tag: '人间小太阳·永远发光',
-        keywords: { E:5, F:4, O:5, P:2, W:4 },
-        desc: `恭喜你！你测出了人类稀缺资源——阳光型人格。<br/>
-        你的性格如同耀眼的太阳，温暖而明亮，总是散发着积极向上的气息。<br/>
-        你就是那种走进房间，房间都会觉得"哦，太阳来了"的存在，<br/>
-        你的乐观不是无脑，是历经一切之后依然选择相信光，<br/>
-        你总是能在困难中找到希望，在黑暗中看到光明。<br/>
-        你的笑容如同阳光般灿烂，能感染周围的每一个人，<br/>
-        缺点：偶尔让旁边的人产生"对不起我好像在发霉"的自卑感。<br/>
-        请记住：不是每个人都需要 7×24 小时被照耀，给别人打个遮光帘吧🌻`,
-        shareQuip: '我测出了洛克王国最稀缺资源——阳光型人格迪莫✨ 你呢？'
-      },
-      {
-        id: 'shuiling',
-        name: '水灵',
-        attr: '水系',
-        emoji: '💧',
-        image: 'images/shuiling.jpg', // 本地jpg格式图片
-        theme: 'theme-water',
-        tag: '情绪高手·共情天花板',
-        keywords: { I:3, F:5, O:3, P:3, W:3 },
-        desc: `你是水系水灵，宇宙最佳倾听者认证。<br/>
-        你的性格如同温柔的流水，细腻而敏感，总是能感知到周围人的情绪。<br/>
-        你能感受到别人没说出口的心情，甚至能感受到别人感受到的心情，<br/>
-        你的共情能力超强，总是能站在别人的角度思考问题。<br/>
-        你的温柔是真实的，你的力量也是真实的，只是你不常展示，<br/>
-        你如同大海般包容，能接纳所有的情绪和感受。<br/>
-        朋友们的秘密在你这里有专属保险箱，密码只有你知道，<br/>
-        你是朋友们最信赖的倾诉对象，总是能给予最温暖的安慰。<br/>
-        注意：过度共情可能导致你把别人的情绪背回家，记得定期倒垃圾💧`,
-        shareQuip: '我是洛克王国水灵人格，宇宙最佳倾听者认证💧 来测你是哪只精灵？'
-      }
-    ];
-
-    /**
-     * 题目数据
-     * 每道题包含四个选项，每个选项对应一个或多个维度的倾向
-     * 维度：E外向, I内向, F感性, T理性, P佛系, J计划, O乐观, W热情(冲动), C冷静
-     * score 数组：对应选项 A B C D，每个选项给哪些精灵加分
-     */
-    const QUESTIONS = [
-      // ===== 第一部分（1-5题）=====
-      {
-        dim: '第一部分', text: '如果周末可以选择，你更倾向于？',
-        options: ['A. 和朋友们聚会，人越多越热闹', 'B. 和两三个好友小聚，深度交流', 'C. 一个人宅家看书追番，享受独处', 'D. 完全随机，看心情'],
-        weights: [
-          { E:3, O:2 }, { E:1, F:2 }, { I:3, T:2 }, { P:3, O:1 }
-        ]
-      },
-      {
-        dim: '第一部分', text: '在派对上，你通常是？',
-        options: ['A. 气氛担当，到处找人聊天', 'B. 和熟人呆在一起，观察大家', 'C. 在角落默默吃东西，等待派对结束', 'D. 只和派对的主角或宠物互动'],
-        weights: [
-          { E:3, W:2 }, { I:2, T:2 }, { I:3, P:2 }, { P:2, F:1 }
-        ]
-      },
-      {
-        dim: '第一部分', text: '你更喜欢哪种工作/学习模式？',
-        options: ['A. 团队合作，集思广益', 'B. 分工明确，各自负责', 'C. 独立完成，专注高效', 'D. 线上协作，打字沟通'],
-        weights: [
-          { E:2, F:2 }, { J:2, T:2 }, { I:3, T:2 }, { I:2, P:1 }
-        ]
-      },
-      {
-        dim: '第一部分', text: '认识新朋友对你来说是？',
-        options: ['A. 太棒了！我又可以了！', 'B. 还不错，但有点累', 'C. 天大的挑战，社交能量已耗尽', 'D. 朋友在精不在多，随缘'],
-        weights: [
-          { E:3, O:3 }, { E:1, F:1 }, { I:3, P:1 }, { I:2, J:1 }
-        ]
-      },
-      {
-        dim: '第一部分', text: '遇到烦心事，你通常会？',
-        options: ['A. 找朋友倾诉，说出来就好了', 'B. 疯狂刷手机，转移注意力', 'C. 自己一个人待着，慢慢消化', 'D. 疯狂吃东西或者购物'],
-        weights: [
-          { F:3, E:2 }, { P:2, O:1 }, { I:3, T:2 }, { P:3, O:1 }
-        ]
-      },
-      // ===== 第二部分（6-10题）=====
-      {
-        dim: '第二部分', text: '当朋友向你哭诉时，你更倾向于？',
-        options: ['A. 先给一个温暖的抱抱，和TA一起吐槽', 'B. 听TA说完，然后帮TA分析问题', 'C. "这有什么好哭的？教你一招，下次直接怼回去！"', 'D. 虽然很同情，但不知道说什么好'],
-        weights: [
-          { F:3, E:2 }, { T:3, J:1 }, { W:3, T:1 }, { I:2, T:2 }
-        ]
-      },
-      {
-        dim: '第二部分', text: '在做一个重要决定时，你会更依赖？',
-        options: ['A. 当下的感觉和直觉', 'B. 权衡利弊后的逻辑分析', 'C. 参考朋友或家人的意见', 'D. 扔硬币或者占卜'],
-        weights: [
-          { F:3, W:2 }, { T:3, J:2 }, { F:2, E:2 }, { P:3, O:1 }
-        ]
-      },
-      {
-        dim: '第二部分', text: '以下哪种评价更像你？',
-        options: ['A. "你真是个善解人意的小天使！"', 'B. "你分析问题总能一针见血。"', 'C. "别想那么多，就是干！"', 'D. "你的脑回路总是这么清奇。"'],
-        weights: [
-          { F:3, O:2 }, { T:3, J:2 }, { W:3, E:2 }, { P:2, O:2 }
-        ]
-      },
-      {
-        dim: '第二部分', text: '如果朋友做了一件让你不舒服的事，你会？',
-        options: ['A. 直接说出来，希望对方知道', 'B. 默默记在心里，观察下次表现', 'C. 算了，也不是什么大事，忍忍就过了', 'D. 以其人之道还治其人之身'],
-        weights: [
-          { E:2, W:2 }, { T:3, J:2 }, { P:3, I:2 }, { W:2, T:1 }
-        ]
-      },
-      {
-        dim: '第二部分', text: '你更相信？',
-        options: ['A. 人心是温暖的，世界充满爱', 'B. 规则和逻辑是世界的基石', 'C. 这世界就是一个巨大的草台班子', 'D. 我命由我不由天！'],
-        weights: [
-          { F:3, O:3 }, { T:3, J:3 }, { P:3, T:2 }, { W:3, O:2 }
-        ]
-      },
-      // ===== 第三部分（11-15题）=====
-      {
-        dim: '第三部分', text: '看到身边的人都在"内卷"，你会？',
-        options: ['A. 焦虑，然后加入他们一起卷', 'B. 佛系，做好自己该做的就行', 'C. 不理解，并发出"吗喽"的嘲笑', 'D. 卷可以，但必须是在我看得见的地方卷'],
-        weights: [
-          { J:2, O:1 }, { P:3, I:2 }, { P:2, T:2 }, { J:2, T:2 }
-        ]
-      },
-      {
-        dim: '第三部分', text: '面对"Deadline"（截止日期）时，你通常是？',
-        options: ['A. 提前规划，早早完成', 'B. 最后时刻爆发，效率奇高', 'C. 内心毫无波澜，甚至想再睡一会', 'D. 截止日期？那是什么？'],
-        weights: [
-          { J:3, T:2 }, { W:3, P:1 }, { P:4, I:2 }, { P:4, O:1 }
-        ]
-      },
-      {
-        dim: '第三部分', text: '如果现在给你一个无限长的假期，你会？',
-        options: ['A. 制定详细的旅行/学习计划', 'B. 先好好休息，再想后面的事', 'C. 直接躺平，每天睡到自然醒', 'D. 闲不住，总得找点事做'],
-        weights: [
-          { J:3, T:2 }, { P:2, F:2 }, { P:4, I:3 }, { E:2, W:2 }
-        ]
-      },
-      {
-        dim: '第三部分', text: '对于生活中的压力，你的看法是？',
-        options: ['A. 压力就是动力！', 'B. 有压力，但可以承受', 'C. 人为什么要自己为难自己？', 'D. 压力？不存在的，我每天都很快乐'],
-        weights: [
-          { W:3, O:3 }, { J:2, T:2 }, { P:3, I:2 }, { O:3, P:2 }
-        ]
-      },
-      {
-        dim: '第三部分', text: '如果有人指责你"不够努力"，你会怎么想？',
-        options: ['A. 他说得对，我要更努力才行', 'B. 我的努力不需要你来定义', 'C. 对，我就是一条咸鱼', 'D. 你管我？'],
-        weights: [
-          { J:2, F:2 }, { T:3, I:2 }, { P:4, I:2 }, { W:3, E:2 }
-        ]
-      },
-      // ===== 第四部分（16-20题）=====
-      {
-        dim: '第四部分', text: '你的书桌/房间通常是？',
-        options: ['A. 井井有条，每样东西都有固定位置', 'B. 表面整洁，但抽屉里有点乱', 'C. "乱中有序"，只有我自己能找到东西', 'D. 纯天然无污染，乱得很有艺术感'],
-        weights: [
-          { J:3, T:2 }, { J:1, P:1 }, { P:2, T:1 }, { P:4, O:2 }
-        ]
-      },
-      {
-        dim: '第四部分', text: '出去旅游，你更喜欢？',
-        options: ['A. 提前做好详细攻略，按计划进行', 'B. 只定好机酒，行程看心情', 'C. 随遇而安，走到哪算哪', 'D. 跟团游，省心省力'],
-        weights: [
-          { J:3, T:2 }, { P:2, E:2 }, { P:4, W:2 }, { P:2, I:1 }
-        ]
-      },
-      {
-        dim: '第四部分', text: '开会/小组讨论时，你更倾向于？',
-        options: ['A. 提前准备好发言稿，逻辑清晰', 'B. 有个大纲，现场发挥', 'C. 灵感来了就说，没有就听大家说', 'D. 希望会议快点结束'],
-        weights: [
-          { J:3, T:3 }, { E:2, W:2 }, { P:2, F:2 }, { P:4, I:3 }
-        ]
-      },
-      {
-        dim: '第四部分', text: '你如何看待规则？',
-        options: ['A. 没有规矩不成方圆，必须遵守', 'B. 大部分规则是合理的，但可以变通', 'C. 规则是用来打破的', 'D. 我就是规则'],
-        weights: [
-          { J:3, T:2 }, { J:1, T:1 }, { W:3, P:2 }, { W:3, T:2 }
-        ]
-      },
-      {
-        dim: '第四部分', text: '当你计划好一件事却被临时打乱，你会？',
-        options: ['A. 非常烦躁，需要时间调整', 'B. 有点不爽，但很快接受', 'C. 无所谓，计划赶不上变化', 'D. 太好了，终于有理由不做这件事了'],
-        weights: [
-          { J:3, W:1 }, { J:1, O:2 }, { P:3, O:2 }, { P:4, I:2 }
-        ]
-      },
-      // ===== 第五部分（21-25题）=====
-      {
-        dim: '第五部分', text: '你如何看待未来？',
-        options: ['A. 充满希望，相信会越来越好', 'B. 有不确定性，但值得为之努力', 'C. 活在当下，不想那么远', 'D. 无所谓，世界爱怎样怎样'],
-        weights: [
-          { O:3, F:2 }, { J:2, O:2 }, { P:3, O:1 }, { P:4, I:2 }
-        ]
-      },
-      {
-        dim: '第五部分', text: '如果看到有人插队，你会？',
-        options: ['A. 当场制止，维护秩序', 'B. 内心鄙视，但不想惹事', 'C. 默默拿出手机拍下来发朋友圈', 'D. 算了，也许人家有急事'],
-        weights: [
-          { W:3, J:2 }, { I:2, T:2 }, { E:2, O:2 }, { F:3, P:2 }
-        ]
-      },
-      {
-        dim: '第五部分', text: '你的人生目标是？',
-        options: ['A. 实现个人价值，有所成就', 'B. 财富自由，享受生活', 'C. 平平安安，健健康康就好', 'D. 没有目标，开心就好'],
-        weights: [
-          { J:3, W:2 }, { O:3, P:2 }, { F:2, P:2 }, { P:3, O:3 }
-        ]
-      },
-      {
-        dim: '第五部分', text: '朋友送你一个很不实用的礼物，你会？',
-        options: ['A. 非常开心，因为感受到了心意', 'B. 表示感谢，但内心觉得有点浪费', 'C. 直接吐槽，但会珍藏起来', 'D. 转手就挂上二手交易平台'],
-        weights: [
-          { F:3, O:2 }, { T:3, J:1 }, { E:2, W:2 }, { T:2, P:2 }
-        ]
-      },
-      {
-        dim: '第五部分', text: '如果明天是世界末日，今天你会？',
-        options: ['A. 和最爱的人在一起，互诉衷肠', 'B. 去做一直想做但不敢做的事', 'C. 照常吃饭睡觉，好像什么都没发生', 'D. 把没花完的钱全部花光！'],
-        weights: [
-          { F:4, E:2 }, { W:4, O:3 }, { P:5, I:3 }, { O:3, E:3 }
-        ]
-      }
-    ];
-
-    // SBTI 标语池
-    const TAGLINES = [
-      '本测试纯属娱乐 · 认真你就输了',
-      '由 100% 不靠谱 AI 生成 · 概不负责',
-      '测试结果不代表洛克公司官方立场',
-      '第 114514 位用户已完成测试并开始怀疑人生',
-      '科学严谨度：★☆☆☆☆（一颗星还是多给的）',
-      '如结果不满意可无限重测 · 直到满意为止',
-      '本精灵配对使用量子纠缠算法（假的）',
-      'POWERED BY 洛克王国精灵大数据（真的是假的）'
-    ];
-
-    // ============================================================
-    //  状态变量
-    // ============================================================
-    let currentQ = 0;       // 当前题目索引
-    let scores = {};        // 累积各维度得分
-
-    // ============================================================
-    //  初始化
-    // ============================================================
-    function init() {
-      // 随机显示标语
-      const tag = TAGLINES[Math.floor(Math.random() * TAGLINES.length)];
-      document.getElementById('sbti-tagline').textContent = '🎲 ' + tag;
-    }
-
-    // ============================================================
-    //  开始测试
-    // ============================================================
-    function startQuiz() {
-      currentQ = 0;
-      scores = { E:0, I:0, F:0, T:0, P:0, J:0, O:0, W:0 };
-      showPage('page-quiz');
-      renderQuestion();
-    }
-
-    // ============================================================
-    //  渲染题目
-    // ============================================================
-    function renderQuestion() {
-      const q = QUESTIONS[currentQ];
-      const total = QUESTIONS.length;
-      const pct = Math.round((currentQ / total) * 100);
-
-      // 进度
-      document.getElementById('q-label').textContent = `第 ${currentQ + 1} / ${total} 题`;
-      document.getElementById('q-dim-label').textContent = q.dim;
-      document.getElementById('progress-fill').style.width = pct + '%';
-      document.getElementById('q-num').textContent = 'Q' + String(currentQ + 1).padStart(2, '0');
-      document.getElementById('q-text').textContent = q.text;
-
-      // 选项
-      const grid = document.getElementById('options-grid');
-      grid.innerHTML = '';
-      q.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        const letter = ['A', 'B', 'C', 'D'][i];
-        btn.innerHTML = `<span class="option-letter">${letter}</span>${opt.replace(/^[ABCD]\. /, '')}`;
-        btn.onclick = () => selectOption(i, btn);
-        grid.appendChild(btn);
-      });
-    }
-
-    // ============================================================
-    //  选择选项
-    // ============================================================
-    function selectOption(optIndex, btn) {
-      // 视觉反馈
-      btn.classList.add('selected');
-
-      // 禁用所有选项（防止重复点击）
-      document.querySelectorAll('.option-btn').forEach(b => b.onclick = null);
-
-      // 累积得分
-      const weights = QUESTIONS[currentQ].weights[optIndex];
-      for (const [dim, val] of Object.entries(weights)) {
-        scores[dim] = (scores[dim] || 0) + val;
-      }
-
-      // 延迟进入下一题
-      setTimeout(() => {
-        currentQ++;
-        if (currentQ >= QUESTIONS.length) {
-          computeResult();
-        } else {
-          renderQuestion();
-        }
-      }, 350);
-    }
-
-    // ============================================================
-    //  计算结果
-    // ============================================================
-    function computeResult() {
-      showPage('page-loading');
-
-      setTimeout(() => {
-        const sprite = matchSprite();
-        showResult(sprite);
-      }, 1400);
-    }
-
-    /**
-     * 精灵匹配算法
-     * 对每只精灵，计算用户得分与该精灵 keywords 的余弦相似度
-     */
-    function matchSprite() {
-      let best = null;
-      let bestScore = -Infinity;
-
-      SPRITES.forEach(sprite => {
-        let dot = 0, normA = 0, normB = 0;
-        for (const [dim, val] of Object.entries(sprite.keywords)) {
-          const userVal = scores[dim] || 0;
-          dot += userVal * val;
-          normA += userVal * userVal;
-          normB += val * val;
-        }
-        const sim = normA === 0 ? 0 : dot / (Math.sqrt(normA) * Math.sqrt(normB));
-        if (sim > bestScore) {
-          bestScore = sim;
-          best = sprite;
-        }
-      });
-
-      return best || SPRITES[0];
-    }
-
-    // ============================================================
-    //  展示结果
-    // ============================================================
-    function showResult(sprite) {
-      // 匹配度（85-99随机）
-      const pct = Math.floor(Math.random() * 15) + 85;
-
-      const emojiElement = document.getElementById('result-emoji');
-      if (sprite.image) {
-        // 显示图片
-        emojiElement.innerHTML = `<img src="${sprite.image}" alt="${sprite.name}" style="width:100px; height:100px; object-fit:contain;">`;
-        document.querySelector('.img-note').textContent = '';
-      } else {
-        // 显示emoji
-        emojiElement.textContent = sprite.emoji;
-        document.querySelector('.img-note').textContent = '此处可放精灵图';
-      }
-      
-      document.getElementById('result-name').textContent = sprite.name + ' · ' + sprite.attr;
-      document.getElementById('result-pct').textContent = `匹配度：${pct}%`;
-      document.getElementById('result-tag').textContent = '🏷️ ' + sprite.tag;
-      document.getElementById('result-desc').innerHTML = sprite.desc;
-
-      // 分享文案
-      const shareText = `【洛克王国精灵人格测试】\n我的精灵人格是：${sprite.name}（${sprite.attr}）🎮\n匹配度 ${pct}%\n${sprite.shareQuip}\n快来测测你是哪只精灵 👉`;
-      document.getElementById('result-share-box').textContent = shareText;
-      document.getElementById('result-share-box').dataset.shareText = shareText;
-
-      // 设置属性主题颜色
-      const resultCard = document.getElementById('page-result');
-      resultCard.className = 'page active card ' + sprite.theme;
-
-      showPage('page-result');
-    }
-
-    // ============================================================
-    //  复制分享文案
-    // ============================================================
-    function copyShareText() {
-      const text = document.getElementById('result-share-box').dataset.shareText;
-      navigator.clipboard.writeText(text).then(() => {
-        showToast();
-      }).catch(() => {
-        // Fallback
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast();
-      });
-    }
-
-    function showToast() {
-      const toast = document.getElementById('copy-toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2500);
-    }
-
-    // ============================================================
-    //  重新测试
-    // ============================================================
-    function restartQuiz() {
-      // 重置结果页主题
-      document.getElementById('page-result').className = 'page card';
-      showPage('page-start');
-    }
-
-    // ============================================================
-    //  页面切换
-    // ============================================================
-    function showPage(id) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ============================================================
-    //  启动
-    // ============================================================
-    init();
-  </script>
-
-  <!-- 非侵权声明 -->
-  <div style="margin-top: 30px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.7); text-shadow: 1px 1px 0 #333; padding: 0 20px;">
-    <p>⚠️ 声明：本测试仅作为朋友间娱乐使用，不作为商用</p>
-    <p>所有精灵形象均来源于洛克王国，版权归原作者所有</p>
-    <p>本测试不涉及任何商业行为，仅供娱乐</p>
+    <button class="btn" onclick="startQuiz()">🎮 开始测试！和精灵共鸣吧</button>
   </div>
+
+  <!-- ======== 题目页 ======== -->
+  <div id="page-quiz" class="page card">
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span id="q-label">第 1 / 25 题</span>
+        <span id="q-dim-label">第一部分</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <p class="question-num" id="q-num">Q01</p>
+    <p class="question-text" id="q-text"></p>
+    <div class="options-grid" id="options-grid"></div>
+  </div>
+
+  <!-- ======== 计算中 ======== -->
+  <div id="page-loading" class="page card">
+    <p style="font-family:var(--fp);font-size:10px;text-align:center;margin-bottom:20px">
+      正在扫描精灵共鸣频率...
+    </p>
+    <div class="dot-row">▓▓▓▓▓▓░░░░ 64%</div>
+    <p style="font-size:13px;color:#666;text-align:center;margin-top:16px">
+      正在与精灵进行灵魂碰撞比对...
+    </p>
+  </div>
+
+  <!-- ======== 结果页（全新设计）======== -->
+  <div id="page-result" class="page card">
+
+    <!-- 英雄区 -->
+    <div class="res-hero">
+      <p class="res-eyebrow">· 你的精灵人格档案 ·</p>
+      <div class="res-sprite-img" id="res-sprite-img">
+        <span class="fallback-emoji" id="res-emoji">🌟</span>
+      </div>
+      <p class="res-name" id="res-name">精灵名称</p>
+      <div class="res-attr-badge" id="res-attr">光系</div><br/>
+      <div class="res-tag" id="res-tag">🏷️ 标签</div>
+    </div>
+
+    <!-- 共鸣指数 -->
+    <div class="res-resonance">
+      <div class="res-resonance-label">
+        <span>精灵共鸣指数</span>
+        <span>RESONANCE LEVEL</span>
+      </div>
+      <div class="res-resonance-bar">
+        <div class="res-resonance-fill" id="res-resonance-fill" style="width:0%"></div>
+      </div>
+      <div class="res-resonance-pct" id="res-resonance-pct">▓▓▓▓▓▓▓▓▓░ 92%</div>
+    </div>
+
+    <!-- 人格解读 -->
+    <p class="res-section-title">◆ 人格解读</p>
+    <div class="res-desc" id="res-desc"></div>
+
+    <!-- 五维评分 -->
+    <p class="res-section-title">◆ 五维档案评分</p>
+    <div class="res-dims" id="res-dims"></div>
+
+    <!-- 能力标签 -->
+    <p class="res-section-title">◆ 人格特质标签</p>
+    <div class="res-tags" id="res-tags"></div>
+
+    <!-- 总结一句话 -->
+    <div class="res-motto" id="res-motto"></div>
+
+    <!-- 分享文案 -->
+    <p class="res-section-title">◆ 分享给朋友</p>
+    <div class="res-share-box" id="res-share-box"></div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="copyShareText()">📋 复制分享文案</button>
+      <button class="btn green" onclick="restartQuiz()">🔄 重新测试</button>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<p class="bottom-tagline" id="bottom-tagline"></p>
+<div class="copy-toast" id="copy-toast">✅ 已复制！快去分享吧~</div>
+
+<!-- 声明 -->
+<div style="margin-top:24px;text-align:center;font-size:11px;color:rgba(255,255,255,.65);text-shadow:1px 1px 0 #333;padding:0 20px;position:relative;z-index:1">
+  <p>⚠️ 本测试仅作为朋友间娱乐使用，不作商用</p>
+  <p>所有精灵形象版权归洛克王国原作者所有</p>
+</div>
+
+<script>
+// ============================================================
+// 精灵数据
+// 新增字段：dims(五维评分), traits(标签), motto(一句话总结)
+// ============================================================
+const SPRITES = [
+  {
+    id:'liao', name:'里奥', attr:'翼系', emoji:'🪽',
+    image:'images/liao.jpg', theme:'theme-light',
+    tag:'翼系守护者 · 永远护住身边人',
+    keywords:{F:5,E:3,O:4,W:3,P:2},
+    // 五维评分（满分10，展示用）
+    dims:[
+      {label:'守护意志',score:9,color:'#ffd600'},
+      {label:'共情深度',score:8,color:'#64b5f6'},
+      {label:'行动力',score:6,color:'#ff7043'},
+      {label:'独立性',score:5,color:'#81c784'},
+      {label:'随遇而安',score:4,color:'#ce93d8'},
+    ],
+    traits:['守护者','温柔勇敢','重情义','有点胆小','关键时刻爆发'],
+    motto:'「我不会让你一个人面对。」——里奥型人格的底层逻辑',
+    desc:`你是翼系里奥型人格，温柔里藏着惊人的勇气。<br/><br/>
+你总是把同伴的安危放在自己之前，这不是软弱，这是真正的强大。<br/>
+平时看起来保守甚至有些胆小，但当重要的人遭遇危险时，<br/>
+你会在所有人反应过来之前就已经站在最前面。<br/><br/>
+你的温暖是真实的，不是表演出来的那种。<br/>
+周围的人在你身边时，会不自觉地放下防备——<br/>
+因为你发出的安全感信号，是频率最稳定的那一种。<br/><br/>
+<strong>需要注意的是：</strong>你有时会过度消耗自己来维持别人的状态，<br/>
+记得偶尔先给自己充充电，才能继续发光🪽`,
+    shareQuip:'我的精灵人格是里奥！翼系守护者，温柔又勇敢🪽 来测测你是哪只精灵？'
+  },
+  {
+    id:'fenfenxing', name:'粉粉星', attr:'光系', emoji:'⭐',
+    image:'images/fenfenxing.jpg', theme:'theme-light',
+    tag:'星光治愈师 · 人间快乐发射站',
+    keywords:{F:5,I:3,P:3,O:4,W:2},
+    dims:[
+      {label:'治愈能力',score:9,color:'#ffd600'},
+      {label:'共情深度',score:8,color:'#64b5f6'},
+      {label:'感染力',score:8,color:'#ff7043'},
+      {label:'行动力',score:4,color:'#81c784'},
+      {label:'独立性',score:4,color:'#ce93d8'},
+    ],
+    traits:['治愈系','开心果','有点害羞','喜欢抱团','情绪敏感'],
+    motto:'「快乐是可以传染的，我来负责传染。」——粉粉星型宣言',
+    desc:`你是光系粉粉星型人格，软萌外壳里装着巨大的能量。<br/><br/>
+你天生有一种让人愉快的能力——不是强撑出来的活跃，<br/>
+是那种真实的、细腻的、让人觉得"今天还不错"的温柔气场。<br/>
+你的笑容会让人忘记今天是星期几。<br/><br/>
+你有时会害羞，不善于主动出击，<br/>
+但只要找到频率相同的人，你就会像解锁隐藏模式一样闪闪发光。<br/><br/>
+<strong>你的小缺陷：</strong>情绪太容易被周围人带跑，<br/>
+当你感到"今天好像不太对"时，先确认一下——<br/>
+这是你自己的感受，还是你替别人背回来的情绪？⭐`,
+    shareQuip:'我的精灵人格是粉粉星！软萌治愈，人间快乐发射站⭐ 来测测你的精灵？'
+  },
+  {
+    id:'qiliye', name:'奇丽叶', attr:'草系', emoji:'🌿',
+    image:'images/qiliye.jpg', theme:'theme-grass',
+    tag:'草地守护者 · 低调实力派',
+    keywords:{F:4,I:4,P:3,O:3,W:2},
+    dims:[
+      {label:'包容性',score:9,color:'#81c784'},
+      {label:'稳定性',score:8,color:'#ffd600'},
+      {label:'共情深度',score:7,color:'#64b5f6'},
+      {label:'行动力',score:4,color:'#ff7043'},
+      {label:'社交能量',score:3,color:'#ce93d8'},
+    ],
+    traits:['稳如泰山','低调内敛','包容万物','不爱张扬','深藏不露'],
+    motto:'「我不需要你注意到我，但我会一直在这里。」——奇丽叶型宣言',
+    desc:`你是草系奇丽叶型人格，是那种让人觉得"有你在就放心了"的存在。<br/><br/>
+你不爱出风头，甚至会主动把功劳推给别人，<br/>
+但所有人都心知肚明——这个团队少了你，就像草地少了根。<br/><br/>
+你有极强的包容性，能接纳各种不同的人，<br/>
+别人眼中的"麻烦精"，在你这里不过是"需要多一点耐心的朋友"。<br/><br/>
+<strong>你需要警惕的是：</strong>过度包容有时会让你陷入"我是不是太软了"的自我怀疑。<br/>
+事实是：你的温和不是软弱，是见过更多之后选择的从容🌿`,
+    shareQuip:'我的精灵人格是奇丽叶！草系低调实力派，包容一切🌿 来测测你的精灵？'
+  },
+  {
+    id:'yinsujian', name:'音速犬', attr:'火系', emoji:'🐕',
+    image:'images/yinsujian.jpg', theme:'theme-fire',
+    tag:'热血先锋 · 为重要的人全力冲刺',
+    keywords:{E:5,W:5,O:4,T:3,P:1},
+    dims:[
+      {label:'行动力',score:10,color:'#ff7043'},
+      {label:'忠诚度',score:9,color:'#ffd600'},
+      {label:'爆发力',score:9,color:'#f44336'},
+      {label:'计划性',score:2,color:'#81c784'},
+      {label:'冷静指数',score:2,color:'#64b5f6'},
+    ],
+    traits:['行动派','热血','超级忠诚','急性子','先冲再说'],
+    motto:'「想那么多干嘛，冲就完了。」——音速犬型哲学',
+    desc:`你是火系音速犬型人格，热血值爆表，行动力宇宙第一。<br/><br/>
+别人还在分析利弊，你已经在路上了。<br/>
+这不是莽撞，这是你对"时机稍纵即逝"最直觉性的理解。<br/><br/>
+你对重要的人的忠诚程度近乎本能——<br/>
+不需要任何理由，"因为是你"就已经足够。<br/><br/>
+<strong>你的隐藏弱点：</strong>急性子会让你在事后才发现有些弯路可以不走。<br/>
+但你从来不后悔——毕竟，走弯路的时候你跑得也比别人快🐕`,
+    shareQuip:'我的精灵人格是音速犬！热血先锋，忠诚爆表的火系精灵🐕 来测测你的精灵？'
+  },
+  {
+    id:'jixiefangfang', name:'机械方方', attr:'机械系', emoji:'🤖',
+    image:'images/jixiefangfang.jpg', theme:'theme-mech',
+    tag:'稳定输出型 · 最可靠的那个人',
+    keywords:{T:4,J:4,E:3,O:3,W:2},
+    dims:[
+      {label:'可靠性',score:10,color:'#90a4ae'},
+      {label:'计划性',score:9,color:'#ffd600'},
+      {label:'执行力',score:8,color:'#ff7043'},
+      {label:'感性',score:3,color:'#64b5f6'},
+      {label:'随机应变',score:3,color:'#ce93d8'},
+    ],
+    traits:['超级可靠','条理清晰','踏实耿直','偶尔木讷','说到做到'],
+    motto:'「你交给我，我一定搞定。」——机械方方型承诺',
+    desc:`你是机械系方方型人格，是这个世界上"说到做到"四个字的最佳代言人。<br/><br/>
+你做事有条理，注重细节，总能把事情做得超出预期——<br/>
+不是因为你聪明（当然你也聪明），<br/>
+而是因为你比任何人都认真对待自己的承诺。<br/><br/>
+你有点木讷，不擅长花言巧语，<br/>
+但所有人都知道：你说"没问题"的时候，那就真的没问题。<br/><br/>
+<strong>你的成长方向：</strong>偶尔可以允许计划之外的事情发生——<br/>
+不是所有"超出预期"都是错误，有些是惊喜🤖`,
+    shareQuip:'我的精灵人格是机械方方！稳定输出，最可靠的那个🤖 来测测你的精灵？'
+  },
+  {
+    id:'late', name:'拉特', attr:'电系', emoji:'⚡',
+    image:'images/late.jpg', theme:'theme-elec',
+    tag:'傲娇王者 · 表面暴躁内心认真',
+    keywords:{E:4,W:4,O:3,T:3,P:2},
+    dims:[
+      {label:'战斗意志',score:9,color:'#ffeb3b'},
+      {label:'领导力',score:8,color:'#ff7043'},
+      {label:'好胜心',score:9,color:'#f44336'},
+      {label:'共情深度',score:4,color:'#64b5f6'},
+      {label:'包容性',score:3,color:'#81c784'},
+    ],
+    traits:['好胜心强','傲娇但认真','不服就比','真实不做作','内心其实在意'],
+    motto:'「我不是在生气，我只是在认真。」——拉特型日常',
+    desc:`你是电系拉特型人格，傲娇是你的外壳，认真是你的内核。<br/><br/>
+你有强烈的自尊心，不允许自己随便妥协，<br/>
+别人以为你是在耍大牌，其实你只是真的在认真对待每一件事。<br/><br/>
+你的暴躁不是无理取闹，<br/>
+通常是因为你比别人更早看见问题，但没人听你说——<br/>
+然后果然出问题了，你表面"我就说吧"，<br/>
+内心其实比任何人都希望自己是错的。<br/><br/>
+<strong>你的隐藏设定：</strong>你非常在意那些你选择在意的人，<br/>
+只是表达方式经常被误解为"冷漠"或"强硬"⚡`,
+    shareQuip:'我的精灵人格是拉特！傲娇王者，表面暴躁内心认真⚡ 来测测你的精灵？'
+  },
+  {
+    id:'fenglingsha', name:'风铃鲨', attr:'水系', emoji:'🦈',
+    image:'images/fenglingsha.jpg', theme:'theme-water',
+    tag:'呆萌省电型 · 快乐的秘诀是睡够',
+    keywords:{P:4,I:3,F:3,O:3,W:1},
+    dims:[
+      {label:'随遇而安',score:9,color:'#64b5f6'},
+      {label:'快乐指数',score:8,color:'#ffd600'},
+      {label:'省电效率',score:10,color:'#ce93d8'},
+      {label:'行动力',score:2,color:'#ff7043'},
+      {label:'计划性',score:2,color:'#81c784'},
+    ],
+    traits:['超级佛系','呆萌可爱','爱睡觉','不内耗','意外招人喜欢'],
+    motto:'「睡一觉，明天说不定就好了。」——风铃鲨型世界观',
+    desc:`你是水系风铃鲨型人格，宇宙级省电大师，快乐哲学家。<br/><br/>
+你不内耗，不焦虑，不跟自己过不去——<br/>
+不是因为你没心没肺，是因为你早就想清楚了：<br/>
+大多数让人睡不着的事，睡醒了自然就过去了。<br/><br/>
+你的呆萌是真实的，你的可爱是自然生长的，<br/>
+不需要刻意经营，却总是莫名其妙地招人喜欢。<br/><br/>
+<strong>你偶尔会遇到的挑战：</strong>当事情真的需要你行动的时候，<br/>
+拖延症可能会成为你的隐形对手——<br/>
+但你对此的态度通常是"哦，知道了"，然后继续睡🦈`,
+    shareQuip:'我的精灵人格是风铃鲨！呆萌省电，快乐的秘诀是睡够🦈 来测测你的精灵？'
+  },
+  {
+    id:'huoshen', name:'火神', attr:'火系', emoji:'🔥',
+    image:'images/huoshen.jpg', theme:'theme-fire',
+    tag:'热血义气型 · 朋友有难必出手',
+    keywords:{E:4,F:3,O:4,P:2,W:5},
+    dims:[
+      {label:'行动力',score:9,color:'#ff7043'},
+      {label:'义气指数',score:10,color:'#ffd600'},
+      {label:'爆发力',score:9,color:'#f44336'},
+      {label:'冷静指数',score:2,color:'#64b5f6'},
+      {label:'计划性',score:2,color:'#81c784'},
+    ],
+    traits:['冲动但可靠','超级讲义气','先干再想','不服就干','自带主角光环'],
+    motto:'「朋友的事，没有"我想想"，只有"我来了"。」——火神型承诺',
+    desc:`你是火系火神型人格，热血与冲动各占一半，义气却是100%。<br/><br/>
+你不是不会思考，只是你天生觉得：<br/>
+当需要行动的时候，思考是在浪费机会。<br/><br/>
+你讲义气到了一种让人又感动又担心的程度——<br/>
+朋友一句话，你二话不说就冲上去了，<br/>
+哪怕自己还没搞清楚状况。<br/><br/>
+<strong>你的事后复盘会议</strong>经常以"下次我再想想"结尾，<br/>
+但所有人都知道——下次还是一样。<br/>
+也正因如此，你是那种在真正困难的时候，<br/>
+大家第一个想到要联系的人🔥`,
+    shareQuip:'我的精灵人格是火神！热血义气，朋友有难必出手🔥 来测测你的精灵？'
+  },
+  {
+    id:'molikat', name:'魔力猫', attr:'草系', emoji:'🐱',
+    image:'images/molikat.jpg', theme:'theme-grass',
+    tag:'草系隐士 · 看起来不在线其实全知道',
+    keywords:{I:3,F:4,P:4,O:3,W:2},
+    dims:[
+      {label:'省电效率',score:8,color:'#81c784'},
+      {label:'包容性',score:8,color:'#ffd600'},
+      {label:'共情深度',score:7,color:'#64b5f6'},
+      {label:'社交意愿',score:3,color:'#ce93d8'},
+      {label:'行动力',score:3,color:'#ff7043'},
+    ],
+    traits:['佛系达人','内心坚定','慵懒但不软弱','朋友第一','看起来随便其实有底线'],
+    motto:'「随便，都行，你说什么就什么——但有些事不行。」——魔力猫型边界感',
+    desc:`你是草系魔力猫型人格，是那种"看着不在线，其实什么都知道"的存在。<br/><br/>
+你的"随便"不是真的随便，<br/>
+是你经过评估后觉得这件事无所谓，所以给出的善意退让。<br/>
+但当触碰到真正重要的事情时，<br/>
+你的态度会精准地从"随便"切换为"这个不行"。<br/><br/>
+你平时低耗能运转，偶尔让人以为你不在乎——<br/>
+但朋友出事的时候，你的反应速度会让所有人大吃一惊。<br/><br/>
+<strong>你的隐藏属性：</strong>你比任何人都清楚自己的底线在哪里，<br/>
+只是平时懒得跟人解释而已🐱`,
+    shareQuip:'我的精灵人格是魔力猫！草系隐士，看起来随便其实全知道🐱 来测测你的精灵？'
+  },
+  {
+    id:'shuiling', name:'水灵', attr:'水系', emoji:'💧',
+    image:'images/shuiling.jpg', theme:'theme-water',
+    tag:'情绪翻译官 · 听懂你没说出口的话',
+    keywords:{I:3,F:5,O:3,P:3,W:3},
+    dims:[
+      {label:'共情深度',score:10,color:'#64b5f6'},
+      {label:'感知力',score:9,color:'#ce93d8'},
+      {label:'包容性',score:8,color:'#81c784'},
+      {label:'表达欲',score:4,color:'#ffd600'},
+      {label:'行动力',score:4,color:'#ff7043'},
+    ],
+    traits:['共情大师','最佳倾听者','感知超敏锐','温柔有力量','容易情绪过载'],
+    motto:'「你不用说，我已经知道了。」——水灵型感知系统',
+    desc:`你是水系水灵型人格，宇宙最佳倾听者，情绪翻译官认证。<br/><br/>
+你能感知到别人没说出口的情绪——<br/>
+不是读心术，是你的感知系统比常人灵敏太多。<br/>
+朋友们在你面前会不自觉地说出平时说不出口的话，<br/>
+因为你给出的接纳感，是那种真实的、没有条件的。<br/><br/>
+你的温柔是真实的，你的力量也是真实的，<br/>
+只是很多人只看见了前者。<br/><br/>
+<strong>你需要注意的是：</strong>高度共情意味着你很容易把别人的情绪背回家。<br/>
+记住：感受别人的痛苦，不等于你必须替他们承担。<br/>
+先照顾好自己，才能继续成为别人的港湾💧`,
+    shareQuip:'我的精灵人格是水灵！情绪翻译官，听懂你没说出口的话💧 来测测你的精灵？'
+  }
+];
+
+// ============================================================
+// 题目数据（25题，完整保留）
+// ============================================================
+const QUESTIONS = [
+  // ===== 第一部分 =====
+  {dim:'第一部分',text:'如果周末可以选择，你更倾向于？',
+   options:['A. 和朋友们聚会，人越多越热闹','B. 和两三个好友小聚，深度交流','C. 一个人宅家看书追番，享受独处','D. 完全随机，看心情'],
+   weights:[{E:3,O:2},{E:1,F:2},{I:3,T:2},{P:3,O:1}]},
+  {dim:'第一部分',text:'在派对上，你通常是？',
+   options:['A. 气氛担当，到处找人聊天','B. 和熟人呆在一起，观察大家','C. 在角落默默吃东西，等待派对结束','D. 只和派对的主角或宠物互动'],
+   weights:[{E:3,W:2},{I:2,T:2},{I:3,P:2},{P:2,F:1}]},
+  {dim:'第一部分',text:'你更喜欢哪种工作/学习模式？',
+   options:['A. 团队合作，集思广益','B. 分工明确，各自负责','C. 独立完成，专注高效','D. 线上协作，打字沟通'],
+   weights:[{E:2,F:2},{J:2,T:2},{I:3,T:2},{I:2,P:1}]},
+  {dim:'第一部分',text:'认识新朋友对你来说是？',
+   options:['A. 太棒了！我又可以了！','B. 还不错，但有点累','C. 天大的挑战，社交能量已耗尽','D. 朋友在精不在多，随缘'],
+   weights:[{E:3,O:3},{E:1,F:1},{I:3,P:1},{I:2,J:1}]},
+  {dim:'第一部分',text:'遇到烦心事，你通常会？',
+   options:['A. 找朋友倾诉，说出来就好了','B. 疯狂刷手机，转移注意力','C. 自己一个人待着，慢慢消化','D. 疯狂吃东西或者购物'],
+   weights:[{F:3,E:2},{P:2,O:1},{I:3,T:2},{P:3,O:1}]},
+  // ===== 第二部分 =====
+  {dim:'第二部分',text:'当朋友向你哭诉时，你更倾向于？',
+   options:['A. 先给一个温暖的抱抱，和TA一起吐槽','B. 听TA说完，然后帮TA分析问题','C. "这有什么好哭的？教你一招，下次直接怼回去！"','D. 虽然很同情，但不知道说什么好'],
+   weights:[{F:3,E:2},{T:3,J:1},{W:3,T:1},{I:2,T:2}]},
+  {dim:'第二部分',text:'在做一个重要决定时，你会更依赖？',
+   options:['A. 当下的感觉和直觉','B. 权衡利弊后的逻辑分析','C. 参考朋友或家人的意见','D. 扔硬币或者占卜'],
+   weights:[{F:3,W:2},{T:3,J:2},{F:2,E:2},{P:3,O:1}]},
+  {dim:'第二部分',text:'以下哪种评价更像你？',
+   options:['A. "你真是个善解人意的小天使！"','B. "你分析问题总能一针见血。"','C. "别想那么多，就是干！"','D. "你的脑回路总是这么清奇。"'],
+   weights:[{F:3,O:2},{T:3,J:2},{W:3,E:2},{P:2,O:2}]},
+  {dim:'第二部分',text:'如果朋友做了一件让你不舒服的事，你会？',
+   options:['A. 直接说出来，希望对方知道','B. 默默记在心里，观察下次表现','C. 算了，也不是什么大事，忍忍就过了','D. 以其人之道还治其人之身'],
+   weights:[{E:2,W:2},{T:3,J:2},{P:3,I:2},{W:2,T:1}]},
+  {dim:'第二部分',text:'你更相信？',
+   options:['A. 人心是温暖的，世界充满爱','B. 规则和逻辑是世界的基石','C. 这世界就是一个巨大的草台班子','D. 我命由我不由天！'],
+   weights:[{F:3,O:3},{T:3,J:3},{P:3,T:2},{W:3,O:2}]},
+  // ===== 第三部分 =====
+  {dim:'第三部分',text:'看到身边的人都在"内卷"，你会？',
+   options:['A. 焦虑，然后加入他们一起卷','B. 佛系，做好自己该做的就行','C. 不理解，并发出嘲笑','D. 卷可以，但必须是在我看得见的地方卷'],
+   weights:[{J:2,O:1},{P:3,I:2},{P:2,T:2},{J:2,T:2}]},
+  {dim:'第三部分',text:'面对截止日期时，你通常是？',
+   options:['A. 提前规划，早早完成','B. 最后时刻爆发，效率奇高','C. 内心毫无波澜，甚至想再睡一会','D. 截止日期？那是什么？'],
+   weights:[{J:3,T:2},{W:3,P:1},{P:4,I:2},{P:4,O:1}]},
+  {dim:'第三部分',text:'如果现在给你一个无限长的假期，你会？',
+   options:['A. 制定详细的旅行/学习计划','B. 先好好休息，再想后面的事','C. 直接躺平，每天睡到自然醒','D. 闲不住，总得找点事做'],
+   weights:[{J:3,T:2},{P:2,F:2},{P:4,I:3},{E:2,W:2}]},
+  {dim:'第三部分',text:'对于生活中的压力，你的看法是？',
+   options:['A. 压力就是动力！','B. 有压力，但可以承受','C. 人为什么要自己为难自己？','D. 压力？不存在的，我每天都很快乐'],
+   weights:[{W:3,O:3},{J:2,T:2},{P:3,I:2},{O:3,P:2}]},
+  {dim:'第三部分',text:'如果有人指责你"不够努力"，你会怎么想？',
+   options:['A. 他说得对，我要更努力才行','B. 我的努力不需要你来定义','C. 对，我就是一条咸鱼','D. 你管我？'],
+   weights:[{J:2,F:2},{T:3,I:2},{P:4,I:2},{W:3,E:2}]},
+  // ===== 第四部分 =====
+  {dim:'第四部分',text:'你的书桌/房间通常是？',
+   options:['A. 井井有条，每样东西都有固定位置','B. 表面整洁，但抽屉里有点乱','C. "乱中有序"，只有我自己能找到东西','D. 纯天然无污染，乱得很有艺术感'],
+   weights:[{J:3,T:2},{J:1,P:1},{P:2,T:1},{P:4,O:2}]},
+  {dim:'第四部分',text:'出去旅游，你更喜欢？',
+   options:['A. 提前做好详细攻略，按计划进行','B. 只定好机酒，行程看心情','C. 随遇而安，走到哪算哪','D. 跟团游，省心省力'],
+   weights:[{J:3,T:2},{P:2,E:2},{P:4,W:2},{P:2,I:1}]},
+  {dim:'第四部分',text:'开会/小组讨论时，你更倾向于？',
+   options:['A. 提前准备好发言稿，逻辑清晰','B. 有个大纲，现场发挥','C. 灵感来了就说，没有就听大家说','D. 希望会议快点结束'],
+   weights:[{J:3,T:3},{E:2,W:2},{P:2,F:2},{P:4,I:3}]},
+  {dim:'第四部分',text:'你如何看待规则？',
+   options:['A. 没有规矩不成方圆，必须遵守','B. 大部分规则是合理的，但可以变通','C. 规则是用来打破的','D. 我就是规则'],
+   weights:[{J:3,T:2},{J:1,T:1},{W:3,P:2},{W:3,T:2}]},
+  {dim:'第四部分',text:'当你计划好一件事却被临时打乱，你会？',
+   options:['A. 非常烦躁，需要时间调整','B. 有点不爽，但很快接受','C. 无所谓，计划赶不上变化','D. 太好了，终于有理由不做这件事了'],
+   weights:[{J:3,W:1},{J:1,O:2},{P:3,O:2},{P:4,I:2}]},
+  // ===== 第五部分 =====
+  {dim:'第五部分',text:'你如何看待未来？',
+   options:['A. 充满希望，相信会越来越好','B. 有不确定性，但值得为之努力','C. 活在当下，不想那么远','D. 无所谓，世界爱怎样怎样'],
+   weights:[{O:3,F:2},{J:2,O:2},{P:3,O:1},{P:4,I:2}]},
+  {dim:'第五部分',text:'如果看到有人插队，你会？',
+   options:['A. 当场制止，维护秩序','B. 内心鄙视，但不想惹事','C. 默默拿出手机拍下来发朋友圈','D. 算了，也许人家有急事'],
+   weights:[{W:3,J:2},{I:2,T:2},{E:2,O:2},{F:3,P:2}]},
+  {dim:'第五部分',text:'你的人生目标是？',
+   options:['A. 实现个人价值，有所成就','B. 财富自由，享受生活','C. 平平安安，健健康康就好','D. 没有目标，开心就好'],
+   weights:[{J:3,W:2},{O:3,P:2},{F:2,P:2},{P:3,O:3}]},
+  {dim:'第五部分',text:'朋友送你一个很不实用的礼物，你会？',
+   options:['A. 非常开心，因为感受到了心意','B. 表示感谢，但内心觉得有点浪费','C. 直接吐槽，但会珍藏起来','D. 转手就挂上二手交易平台'],
+   weights:[{F:3,O:2},{T:3,J:1},{E:2,W:2},{T:2,P:2}]},
+  {dim:'第五部分',text:'如果明天是世界末日，今天你会？',
+   options:['A. 和最爱的人在一起，互诉衷肠','B. 去做一直想做但不敢做的事','C. 照常吃饭睡觉，好像什么都没发生','D. 把没花完的钱全部花光！'],
+   weights:[{F:4,E:2},{W:4,O:3},{P:5,I:3},{O:3,E:3}]}
+];
+
+// 随机标语
+const TAGLINES = [
+  '本测试基于精灵共鸣波动理论 · 娱乐优先',
+  '精灵档案局认证 · 结果永久有效',
+  '共鸣频率计算完毕 · 档案已归档',
+  '科学严谨度：★☆☆☆☆（一颗星还是多给的）',
+  '如结果不满意可无限重测 · 精灵不会评判你',
+  '测试结果不代表洛克王国官方立场',
+  '认真对待结果的人 · 通常结果都很准',
+  '本测试由精灵档案局授权发布（不是真的）'
+];
+
+// ============================================================
+// 状态变量
+// ============================================================
+let currentQ = 0;
+let scores = {};
+
+function init() {
+  const tag = TAGLINES[Math.floor(Math.random() * TAGLINES.length)];
+  document.getElementById('bottom-tagline').textContent = '🎲 ' + tag;
+}
+
+function startQuiz() {
+  currentQ = 0;
+  scores = {E:0,I:0,F:0,T:0,P:0,J:0,O:0,W:0};
+  showPage('page-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const total = QUESTIONS.length;
+  const pct = Math.round((currentQ / total) * 100);
+  document.getElementById('q-label').textContent = `第 ${currentQ+1} / ${total} 题`;
+  document.getElementById('q-dim-label').textContent = q.dim;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-num').textContent = 'Q' + String(currentQ+1).padStart(2,'0');
+  document.getElementById('q-text').textContent = q.text;
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    const letter = ['A','B','C','D'][i];
+    btn.innerHTML = `<span class="option-letter">${letter}</span>${opt.replace(/^[ABCD]\. /,'')}`;
+    btn.onclick = () => selectOption(i, btn);
+    grid.appendChild(btn);
+  });
+}
+
+function selectOption(optIndex, btn) {
+  btn.classList.add('selected');
+  document.querySelectorAll('.option-btn').forEach(b => b.onclick = null);
+  const weights = QUESTIONS[currentQ].weights[optIndex];
+  for (const [dim, val] of Object.entries(weights)) {
+    scores[dim] = (scores[dim] || 0) + val;
+  }
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ >= QUESTIONS.length) computeResult();
+    else renderQuestion();
+  }, 350);
+}
+
+function computeResult() {
+  showPage('page-loading');
+  setTimeout(() => {
+    const sprite = matchSprite();
+    showResult(sprite);
+  }, 1600);
+}
+
+function matchSprite() {
+  let best = null, bestScore = -Infinity;
+  SPRITES.forEach(sprite => {
+    let dot=0, normA=0, normB=0;
+    for (const [dim,val] of Object.entries(sprite.keywords)) {
+      const uv = scores[dim] || 0;
+      dot += uv * val; normA += uv*uv; normB += val*val;
+    }
+    const sim = normA===0 ? 0 : dot/(Math.sqrt(normA)*Math.sqrt(normB));
+    if (sim > bestScore) { bestScore=sim; best=sprite; }
+  });
+  return best || SPRITES[0];
+}
+
+function showResult(sprite) {
+  // 共鸣指数
+  const pct = Math.floor(Math.random() * 12) + 87;
+
+  // 精灵图
+  const imgBox = document.getElementById('res-sprite-img');
+  if (sprite.image) {
+    imgBox.innerHTML = `<img src="${sprite.image}" alt="${sprite.name}"/>`;
+  } else {
+    imgBox.innerHTML = `<span class="fallback-emoji">${sprite.emoji}</span>`;
+  }
+
+  document.getElementById('res-name').textContent = sprite.name;
+  document.getElementById('res-attr').textContent = sprite.attr;
+  document.getElementById('res-tag').textContent = '🏷️ ' + sprite.tag;
+  document.getElementById('res-desc').innerHTML = sprite.desc;
+  document.getElementById('res-motto').innerHTML = sprite.motto;
+
+  // 共鸣条（延迟动画）
+  document.getElementById('res-resonance-fill').style.width = '0%';
+  document.getElementById('res-resonance-pct').textContent = '▓░░░░░░░░░ 0%';
+  setTimeout(() => {
+    document.getElementById('res-resonance-fill').style.width = pct + '%';
+    const filled = Math.round(pct/10);
+    const bar = '▓'.repeat(filled) + '░'.repeat(10-filled);
+    document.getElementById('res-resonance-pct').textContent = bar + ' ' + pct + '%';
+  }, 200);
+
+  // 五维评分
+  const dimsEl = document.getElementById('res-dims');
+  dimsEl.innerHTML = '';
+  sprite.dims.forEach(d => {
+    const row = document.createElement('div');
+    row.className = 'dim-row';
+    row.innerHTML = `
+      <div class="dim-label">${d.label}</div>
+      <div class="dim-bar-wrap">
+        <div class="dim-bar-fill" style="width:0%;background:${d.color}" data-target="${d.score*10}"></div>
+      </div>
+      <div class="dim-score">${d.score}/10</div>`;
+    dimsEl.appendChild(row);
+  });
+  // 延迟填充维度条
+  setTimeout(() => {
+    document.querySelectorAll('.dim-bar-fill').forEach(bar => {
+      bar.style.transition = 'width 1s ease';
+      bar.style.width = bar.dataset.target + '%';
+    });
+  }, 300);
+
+  // 特质标签
+  const tagsEl = document.getElementById('res-tags');
+  tagsEl.innerHTML = '';
+  sprite.traits.forEach((t, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'res-chip' + (i < 3 ? ' hi' : (i > 3 ? ' lo' : ''));
+    chip.textContent = t;
+    tagsEl.appendChild(chip);
+  });
+
+  // 分享文案
+  const shareText = `【洛克王国精灵人格测试】\n我的精灵人格是：${sprite.name}（${sprite.attr}）\n共鸣指数 ${pct}%\n${sprite.shareQuip}`;
+  document.getElementById('res-share-box').textContent = shareText;
+  document.getElementById('res-share-box').dataset.shareText = shareText;
+
+  // 主题色
+  const resultCard = document.getElementById('page-result');
+  resultCard.className = 'page active card ' + sprite.theme;
+
+  showPage('page-result');
+}
+
+function copyShareText() {
+  const text = document.getElementById('res-share-box').dataset.shareText;
+  navigator.clipboard.writeText(text).then(showToast).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta); showToast();
+  });
+}
+
+function showToast() {
+  const toast = document.getElementById('copy-toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function restartQuiz() {
+  document.getElementById('page-result').className = 'page card';
+  showPage('page-start');
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+init();
+</script>
 </body>
 </html>
