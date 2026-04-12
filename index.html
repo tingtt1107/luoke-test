@@ -190,7 +190,7 @@
 const SPRITES = [
   {id:'liao',name:'里奥',attr:'翼系',emoji:'🪽',image:'images/liao.jpg',theme:'theme-wing',
    tag:'翼系守护者 · 关键时刻永远在场',
-   keywords:{G:9,F:7,L:6,E:4,W:3},
+   keywords:{G:10,F:7,L:5,W:4,S:2},
    dims:[
      {label:'守护意志',score:10,color:'#ce93d8',comment:'MAX'},
      {label:'感性深度',score:8,color:'#f48fb1',comment:'极高'},
@@ -198,11 +198,15 @@ const SPRITES = [
      {label:'行动爆发',score:5,color:'#ff7043',comment:'中'},
      {label:'计划理性',score:3,color:'#81c784',comment:'低'}
    ],
-   traits:['守护者本能','温柔型勇气','重情义','关键时刻觉醒','发光型存在'],
-   talents:['让人瞬间安心的独特气场','在混乱中第一个站出来的本能','把"我没事"说得最可信的人'],
-   quote:'「你不是一个人在扛。我在这里，一直都在。」',
+   traits:{
+     high:['守护者本能','温柔型勇气','关键时刻觉醒'],
+     low:['重情义','发光型存在','情绪稳定器']
+   },
+   talents:['让人瞬间安心的独特气场','在混乱中第一个站出来的本能','把"我没事"说得最可信的人','对重要的人有超强情绪感知力'],
+   quotes:['「你不是一个人在扛。我在这里，一直都在。不用谢，守护你对我来说从来不是负担。」','「你很在乎身边的人，这一点我看见了。但你也要记得，你值得被好好照顾。」'],
    motto:'「守护不是因为强大，是强大因为守护。」——里奥型人格认证',
-   desc:`<span class="hl">里奥型人格</span>，是这个测试里最珍贵的结果之一。<br/><br/>
+   desc:{
+     high:`<span class="hl">里奥型人格</span>，是这个测试里最珍贵的结果之一。<br/><br/>
 <div class="blk">你有一种罕见的能力——<strong>让人在你身边感到真正的安全</strong>。<br/>
 不是因为你足够强大，而是因为你发出的频率里有一种稳定的温度，<br/>
 让人不自觉地放下防备，把心里最重要的事情告诉你。<br/>
@@ -216,11 +220,23 @@ const SPRITES = [
 希望自己的付出，有时候也被人看见。<br/>
 <div class="blkw">给自己的礼物：偶尔也允许别人来守护你。<br/>
 你值得被保护，不只是去保护别人。你已经足够好了🪽</div>`,
+     low:`<span class="hl">里奥型人格</span>，你身上有一部分守护者的特质正在生长。<br/><br/>
+<div class="blk">也许你还没完全意识到，但你对在乎的人有一种本能的牵挂——<br/>
+当他们遇到困难，你会想要冲上去，哪怕自己也不知道能做什么。<br/>
+<strong>这种"想要保护"的冲动，是里奥的核心，也是你身上真实的一部分。</strong></div>
+你现在可能还在摸索怎么平衡"照顾别人"和"照顾自己"，<br/>
+这很正常——里奥型人格的成长，就是学会把守护的力量<br/>
+同时给出去，也留一些给自己。<br/><br/>
+你不需要成为最强大的那个人，才有资格守护别人。<br/>
+你愿意在场，本身就已经是了不起的事了。<br/>
+<div class="blkw">给自己的礼物：相信自己的存在已经给了很多人力量——<br/>
+哪怕你自己还没感受到🪽</div>`
+   },
    shareQuip:'我的精灵人格是里奥！翼系守护者，关键时刻永远在场🪽 来测测你是哪只精灵？'},
 
   {id:'fenfenxing',name:'粉粉星',attr:'光系',emoji:'⭐',image:'images/fenfenxing.jpg',theme:'theme-light',
    tag:'星光治愈师 · 你的存在本身就是治愈',
-   keywords:{S:9,L:8,F:6,I:4,P:3},
+   keywords:{S:8,L:9,F:6,E:4,P:2},
    dims:[
      {label:'治愈感染',score:10,color:'#ffd600',comment:'MAX'},
      {label:'快乐散发',score:9,color:'#ffb74d',comment:'极高'},
@@ -228,11 +244,15 @@ const SPRITES = [
      {label:'社交输出',score:5,color:'#64b5f6',comment:'中'},
      {label:'冷静理性',score:3,color:'#81c784',comment:'低'}
    ],
-   traits:['天然治愈系','快乐天线','温柔感知力','情绪滋养者','人间小太阳'],
-   talents:['让气氛瞬间变暖的独特能力','感知到别人"不太对"的精准第六感','让人不知不觉笑出来的温柔'],
-   quote:'「你今天看起来有点累，要不要先喝点什么？我陪你坐一会儿。」',
+   traits:{
+     high:['天然治愈系','人间小太阳','情绪滋养者'],
+     low:['快乐天线','温柔感知力','让人如沐春风']
+   },
+   talents:['让气氛瞬间变暖的独特能力','感知到别人"不太对"的精准第六感','让人不知不觉笑出来的温柔','在人群里第一个发现有人不开心的雷达'],
+   quotes:['「你今天看起来有点累，要不要先喝点什么？不用说话，我就陪你坐一会儿。」','「你好像有点不太对——我感觉到了。没关系，我在，你想说就说，不说也没关系。」'],
    motto:'「你带给这个世界的光，比你自己意识到的多得多。」——粉粉星型认证',
-   desc:`<span class="hl">粉粉星型人格</span>，拥有一种稀有的天赋：<strong>让人感到被真正看见</strong>。<br/><br/>
+   desc:{
+     high:`<span class="hl">粉粉星型人格</span>，拥有一种稀有的天赋：<strong>让人感到被真正看见</strong>。<br/><br/>
 <div class="blk">你不是那种喧嚣式的快乐，<br/>
 而是那种悄悄渗透进来、让人事后才发现"今天好像还不错"的温柔能量。<br/>
 你的存在本身，就是一种治愈——<br/>
@@ -245,11 +265,24 @@ const SPRITES = [
 你没有打扰任何人，你是大家的礼物。<br/>
 <div class="blkw">给自己的礼物：相信自己发出的光是真实的——<br/>
 不需要怀疑，不需要证明。你已经让很多人的今天变得更好了⭐</div>`,
+     low:`<span class="hl">粉粉星型人格</span>，你身上有一种让人感到温暖的特质，也许你自己还没完全发现。<br/><br/>
+<div class="blk">你不一定是人群中最活跃的那个，<br/>
+但你在的时候，气氛会悄悄变得不一样——<br/>
+<strong>那种轻松、那种被接纳的感觉，有一部分是你带来的。</strong></div>
+你的快乐和温柔是真实的，只是有时候你会把它收起来，<br/>
+不确定要不要表达，不确定别人是否需要。<br/>
+其实他们是需要的，只是可能没有说出口。<br/><br/>
+你给出去的那些小小的关心，比你以为的要重要得多。<br/>
+继续做那个让人觉得"今天还不错"的存在吧——<br/>
+这个世界需要你这样的人。<br/>
+<div class="blkw">给自己的礼物：不用等到"准备好了"再去发光——<br/>
+你现在就已经在照亮别人了⭐</div>`
+   },
    shareQuip:'我的精灵人格是粉粉星！星光治愈师，存在本身就是治愈⭐ 来测测你的精灵？'},
 
   {id:'qiliye',name:'奇丽叶',attr:'草系',emoji:'🌿',image:'images/qiliye.jpg',theme:'theme-grass',
    tag:'草地守护者 · 不声不响但根系最深',
-   keywords:{C:9,I:7,P:5,F:5,J:2},
+   keywords:{C:10,I:9,P:5,F:4,L:1},
    dims:[
      {label:'内心稳定',score:10,color:'#81c784',comment:'MAX'},
      {label:'包容深度',score:9,color:'#66bb6a',comment:'极高'},
@@ -257,11 +290,15 @@ const SPRITES = [
      {label:'社交输出',score:3,color:'#ce93d8',comment:'低'},
      {label:'冲动热血',score:2,color:'#ff7043',comment:'极低'}
    ],
-   traits:['稳如磐石','深根型存在','包容大师','不声不响靠得住','低调的力量'],
-   talents:['让紧张场面悄悄平息的能力','比任何人都更有耐心地陪伴','在别人崩溃时依然保持冷静的天赋'],
-   quote:'「我知道你很累了。不用说话，我就坐在这里。」',
+   traits:{
+     high:['稳如磐石','深根型存在','包容大师'],
+     low:['不声不响靠得住','低调的力量','独立而温柔']
+   },
+   talents:['让紧张场面悄悄平息的能力','比任何人都更有耐心地陪伴','在别人崩溃时依然保持冷静的天赋','把不安静静消化而不外泄的内力'],
+   quotes:['「我知道你很累了。不用说话，不用解释，我就坐在这里。你不是一个人。」','「你不用假装没事。我不会追问，但我在。想开口的时候，我一直都在。」'],
    motto:'「不是所有的强大都需要被看见。你的根，比你看到的更深。」——奇丽叶型认证',
-   desc:`<span class="hl">奇丽叶型人格</span>，是那种"没有你的时候才会发现你有多重要"的存在。<br/><br/>
+   desc:{
+     high:`<span class="hl">奇丽叶型人格</span>，是那种"没有你的时候才会发现你有多重要"的存在。<br/><br/>
 <div class="blk">你从不需要掌声，也不需要第一排的位置。<br/>
 但如果你哪天突然不在了，整个团队都会觉得有什么地方不对——<br/>
 那种稳稳的、温温的、安心的感觉，是你给的。<br/>
@@ -269,16 +306,28 @@ const SPRITES = [
 你的包容不是没有底线，是你深深知道每个人都有自己的难处，<br/>
 所以你选择先理解，再判断——或者干脆不判断。<br/>
 这份从容，是见过很多、想过很多之后才有的东西。<br/><br/>
-你的稳定，是很多人渴望但做不到的东西。<br/>
 在焦虑和不安成为常态的时代，你像一棵大树——<br/>
 不是因为你不会被风吹，而是因为你的根足够深，你知道自己站得住。<br/>
 <div class="blkw">给自己的礼物：试着让别人也照顾你一次。<br/>
 你值得被托着，不只是去托住别人🌿</div>`,
+     low:`<span class="hl">奇丽叶型人格</span>，你身上有一种安静的稳定感，也许连你自己都没太意识到。<br/><br/>
+<div class="blk">你不是那种会大声表达自己的人，<br/>
+但你在场的时候，气氛会变得踏实一些——<br/>
+<strong>那种"有你在就放心了"的感觉，是真实存在的，不是别人的错觉。</strong></div>
+你可能还在摸索怎么和外部世界保持舒适的距离，<br/>
+有时候更想独处，有时候又想被人真正看见。<br/>
+这两种感受并不矛盾，奇丽叶型的人就是这样——<br/>
+需要空间，但也渴望深度的连接。<br/><br/>
+你的稳定是真实的，你的包容也是真实的，<br/>
+只是还在找到属于自己的方式去表达它们。<br/>
+<div class="blkw">给自己的礼物：不用急着被所有人理解——<br/>
+真正值得的人，会慢慢看见你的🌿</div>`
+   },
    shareQuip:'我的精灵人格是奇丽叶！草地守护者，不声不响但根系最深🌿 来测测你的精灵？'},
 
   {id:'yinsujian',name:'音速犬',attr:'火系',emoji:'🐕',image:'images/yinsujian.jpg',theme:'theme-fire',
    tag:'热血先锋 · 用行动说话的那种',
-   keywords:{W:10,E:7,L:5,G:3,P:1},
+   keywords:{W:10,E:7,L:4,G:2,P:1},
    dims:[
      {label:'行动爆发',score:10,color:'#ff7043',comment:'MAX'},
      {label:'热血指数',score:10,color:'#ffd600',comment:'MAX'},
@@ -286,11 +335,15 @@ const SPRITES = [
      {label:'计划性',score:2,color:'#81c784',comment:'极低'},
      {label:'冷静指数',score:1,color:'#64b5f6',comment:'稀缺'}
    ],
-   traits:['行动力爆表','天生先锋','热血不熄','先冲再说','用速度感染所有人'],
-   talents:['在所有人犹豫时第一个迈出去的勇气','用行动传递"我们可以"的信念','把沉闷的气氛瞬间点燃的能力'],
-   quote:'「别废话了，我们走！我先开路，你跟着就行。」',
+   traits:{
+     high:['行动力爆表','天生先锋','先冲再说'],
+     low:['热血不熄','用速度感染所有人','永不熄火的引擎']
+   },
+   talents:['在所有人犹豫时第一个迈出去的勇气','用行动传递"我们可以"的信念','把沉闷的气氛瞬间点燃的能力','让整个队伍跟着动起来的感染力'],
+   quotes:['「别废话了，我们走！我先开路，你跟着就行，出了事我来扛。」','「不要等到准备好了再出发——我从来不等的，然后你看，我们走到这里了。」'],
    motto:'「行动是最有力的语言。你用奔跑告诉所有人：可以的。」——音速犬型认证',
-   desc:`<span class="hl">音速犬型人格</span>，是那种让所有人"不得不跟着振作起来"的存在。<br/><br/>
+   desc:{
+     high:`<span class="hl">音速犬型人格</span>，是那种让所有人"不得不跟着振作起来"的存在。<br/><br/>
 <div class="blk">你的热血是真实的，不是表演出来的。<br/>
 当别人还在等一个信号的时候，你已经在路上了——<br/>
 而你的出发，往往就是别人的信号。<br/>
@@ -303,11 +356,24 @@ const SPRITES = [
 那份勇气，永远比一百次完美的计划更让人动容。<br/>
 <div class="blkw">给自己的礼物：偶尔停下来感受一下胜利的味道——<br/>
 你不只会冲，你也值得庆祝。你已经做到了很多🐕</div>`,
+     low:`<span class="hl">音速犬型人格</span>，你身上藏着一股随时准备点燃的热血。<br/><br/>
+<div class="blk">也许你并不是每时每刻都冲在最前面，<br/>
+但当某件事真正触动你、某个人真正需要你的时候——<br/>
+<strong>你会发现自己动得比所有人都快，连自己都没想到。</strong><br/>
+那一刻的你，就是最纯粹的音速犬。</div>
+你可能有时候会觉得自己"不够勇敢"或者"犹豫太多"，<br/>
+但那些真正认识你的人都知道：<br/>
+你只是在等一个真正值得的理由。<br/>
+一旦找到了，你是跑得最快的那个。<br/><br/>
+那股热血一直都在，它没有熄灭，只是在蓄力。<br/>
+<div class="blkw">给自己的礼物：相信那股冲劲——<br/>
+在对的时刻，它会带你去对的地方🐕</div>`
+   },
    shareQuip:'我的精灵人格是音速犬！热血先锋，用行动说话🐕 来测测你的精灵？'},
 
   {id:'jixiefangfang',name:'机械方方',attr:'机械系',emoji:'🤖',image:'images/jixiefangfang.jpg',theme:'theme-mech',
    tag:'稳定输出型 · 靠谱是最稀缺的天赋',
-   keywords:{J:7,T:7,C:5,E:3,L:2},
+   keywords:{J:9,T:9,C:6,E:2,L:1},
    dims:[
      {label:'执行可靠',score:9,color:'#90a4ae',comment:'极高'},
      {label:'计划理性',score:8,color:'#78909c',comment:'高'},
@@ -315,11 +381,15 @@ const SPRITES = [
      {label:'感性共情',score:4,color:'#f48fb1',comment:'中低'},
      {label:'随机应变',score:4,color:'#ce93d8',comment:'中低'}
    ],
-   traits:['说到做到','条理清晰','绝对靠谱','执行力超强','低调实力派'],
-   talents:['把复杂的事情变得有条理的天赋','让"没问题"两个字充满可信度','在别人慌乱时依然按部就班的稳定感'],
-   quote:'「你放心交给我，我来搞定。时间到了一定有结果。」',
+   traits:{
+     high:['说到做到','绝对靠谱','执行力超强'],
+     low:['条理清晰','低调实力派','认真的人运气不会差']
+   },
+   talents:['把复杂的事情变得有条理的天赋','让"没问题"两个字充满可信度','在别人慌乱时依然按部就班的稳定感','悄悄把所有人的后顾之忧扛走的能力'],
+   quotes:['「你放心交给我，我来搞定。不需要催，时间到了一定有结果。」','「我不一定说得最漂亮，但我做得到的我绝对不会食言。」'],
    motto:'「靠谱，是这个时代最稀缺的超能力。你拥有它。」——机械方方型认证',
-   desc:`<span class="hl">机械方方型人格</span>，是每个团队最需要、也最容易被低估的存在。<br/><br/>
+   desc:{
+     high:`<span class="hl">机械方方型人格</span>，是每个团队最需要、也最容易被低估的存在。<br/><br/>
 <div class="blk">你不需要靠说话来证明自己——你用结果说话。<br/>
 当别人还在讨论"能不能做到"的时候，你已经在做了；<br/>
 当大家开始怀疑的时候，<br/>
@@ -327,15 +397,26 @@ const SPRITES = [
 你有一种非常珍贵的品质：<strong>认真对待每一个承诺</strong>。<br/>
 在这个动不动就"我尽量"的时代，<br/>
 你说"我来"的时候，人们知道你是真的会来的。<br/>
-这份信任感，是你花了很长时间积累起来的真实资产，比任何证书都珍贵。<br/><br/>
-那些真正被完成的事情，大多数都有你的身影在里面。<br/>
+这份信任感，是你花了很长时间积累起来的真实资产，比任何证书都珍贵。<br/>
 <div class="blkw">给自己的礼物：也允许自己偶尔"差不多就行"——<br/>
 你对自己的要求已经足够高了，你值得轻松一点🤖</div>`,
+     low:`<span class="hl">机械方方型人格</span>，你身上有一种踏实的力量，也许还没被完全激活。<br/><br/>
+<div class="blk">你不是那种靠噪声存在的人——<br/>
+你更相信做出来的东西，而不是说出来的话。<br/>
+<strong>这种务实的底色，就是机械方方人格的核心特质，你已经有了。</strong></div>
+也许你还在找到最顺手的节奏，<br/>
+有时候觉得计划赶不上变化，有时候觉得自己没那么"靠谱"——<br/>
+但你愿意认真对待事情本身，这已经是最重要的起点。<br/><br/>
+不需要每次都做到完美，需要的只是继续出现，继续做。<br/>
+时间会证明，那些认真的积累去哪里了。<br/>
+<div class="blkw">给自己的礼物：对自己多一点信任——<br/>
+你比你以为的，要靠谱得多🤖</div>`
+   },
    shareQuip:'我的精灵人格是机械方方！稳定输出，靠谱是最稀缺的天赋🤖 来测测你的精灵？'},
 
   {id:'late',name:'拉特',attr:'电系',emoji:'⚡',image:'images/late.jpg',theme:'theme-elec',
    tag:'傲娇王者 · 认真起来所向披靡',
-   keywords:{W:8,E:7,T:6,C:3,S:2},
+   keywords:{W:8,E:8,T:7,C:3,G:2},
    dims:[
      {label:'战斗意志',score:10,color:'#ffeb3b',comment:'MAX'},
      {label:'领导气场',score:9,color:'#ffd600',comment:'极高'},
@@ -343,11 +424,15 @@ const SPRITES = [
      {label:'共情包容',score:3,color:'#64b5f6',comment:'低'},
      {label:'佛系程度',score:1,color:'#ce93d8',comment:'极低'}
    ],
-   traits:['好胜但公平','傲娇其实认真','真实不做作','内心绝对在意','让人忍不住想追上'],
-   talents:['把不服气转化成前进动力的能力','比任何人都更早发现问题的敏锐','让整个团队不敢松懈的气场'],
-   quote:'「我不是针对你，我对所有人都这样——就是要赢，而且要赢得漂亮。」',
+   traits:{
+     high:['好胜但公平','傲娇其实认真','让人忍不住想追上'],
+     low:['真实不做作','内心绝对在意','不允许自己将就']
+   },
+   talents:['把不服气转化成前进动力的能力','比任何人都更早发现问题的敏锐','让整个团队不敢松懈的气场','输了比赢了更能激发出真实水平的特质'],
+   quotes:['「我不是针对你，我对所有人都这样——就是要赢，而且要赢得漂亮。你跟不上我可以说。」','「别说你不在乎——我看得出来你在乎。就这样，我们互相不要假装不在意。」'],
    motto:'「好胜心不是缺点，是你对自己不妥协的承诺。」——拉特型认证',
-   desc:`<span class="hl">拉特型人格</span>，是那种"有你在，大家都不敢松懈"的存在。<br/><br/>
+   desc:{
+     high:`<span class="hl">拉特型人格</span>，是那种"有你在，大家都不敢松懈"的存在。<br/><br/>
 <div class="blk">你的好胜心是真实的，而且你从不假装它不存在——<br/>
 这种真实，其实非常难得。<br/>
 在一个到处都是"我不在乎输赢"的时代，<br/>
@@ -360,11 +445,24 @@ const SPRITES = [
 但那些真正了解你的人，都知道的。<br/>
 <div class="blkw">给自己的礼物：偶尔让别人看见你柔软的那面——<br/>
 不是示弱，是让更多人真正认识那个完整的你⚡</div>`,
+     low:`<span class="hl">拉特型人格</span>，你身上有一股不服输的劲，只是还没完全释放出来。<br/><br/>
+<div class="blk">你可能不是每次都冲在最前面，<br/>
+但内心深处有一个声音——<strong>不甘心</strong>。<br/>
+不甘心输掉，不甘心将就，不甘心明明可以更好却停在原地。<br/>
+这股劲，就是拉特最核心的东西。</div>
+你可能平时看起来挺平静的，<br/>
+但遇到真正激起你胜负欲的事情，那个状态会完全不一样——<br/>
+更专注，更锐利，更不想认输。<br/><br/>
+那个"不想输"的你才是真实的你，不要把它压住。<br/>
+它不是坏事，它是你最有力量的部分。<br/>
+<div class="blkw">给自己的礼物：允许自己承认"我想赢"——<br/>
+说出来，然后去赢⚡</div>`
+   },
    shareQuip:'我的精灵人格是拉特！傲娇王者，认真起来所向披靡⚡ 来测测你的精灵？'},
 
   {id:'fenglingsha',name:'风铃鲨',attr:'水系',emoji:'🦈',image:'images/fenglingsha.jpg',theme:'theme-water',
    tag:'快乐哲学家 · 不内耗是门真本事',
-   keywords:{P:10,L:8,F:4,I:3,S:2},
+   keywords:{P:10,L:9,F:4,I:3,C:1},
    dims:[
      {label:'快乐指数',score:10,color:'#64b5f6',comment:'MAX'},
      {label:'省能效率',score:10,color:'#4fc3f7',comment:'MAX'},
@@ -372,11 +470,15 @@ const SPRITES = [
      {label:'计划热情',score:2,color:'#81c784',comment:'极低'},
      {label:'焦虑指数',score:1,color:'#ef9a9a',comment:'几乎无'}
    ],
-   traits:['不内耗天才','快乐哲学家','呆萌但有智慧','省电模式大师','意外让人放松'],
-   talents:['让紧绷的人瞬间松下来的魔力','用轻松化解沉重的独门功夫','快乐感染效率宇宙第一'],
-   quote:'「别那么累了。今天的事今天到这里就够了，明天我们再说。」',
+   traits:{
+     high:['不内耗天才','省电模式大师','意外让人放松'],
+     low:['快乐哲学家','呆萌但有智慧','随遇而安的智者']
+   },
+   talents:['让紧绷的人瞬间松下来的魔力','用轻松化解沉重的独门功夫','快乐感染效率宇宙第一','在所有人焦虑的时候默默分给大家一点力气的能力'],
+   quotes:['「别那么累了。今天的事今天到这里就够了，剩下的睡醒了再说，我保证还在。」','「你有没有发现，很多你睡前觉得天塌了的事，第二天醒来都没那么严重？试试看。」'],
    motto:'「不焦虑，不内耗，就是你对自己最大的温柔。」——风铃鲨型认证',
-   desc:`<span class="hl">风铃鲨型人格</span>，拥有这个时代最被低估的能力：<strong>不跟自己过不去</strong>。<br/><br/>
+   desc:{
+     high:`<span class="hl">风铃鲨型人格</span>，拥有这个时代最被低估的能力：<strong>不跟自己过不去</strong>。<br/><br/>
 <div class="blk">在到处都是焦虑和内耗的时代，你活得如此轻盈——<br/>
 不是因为你没心没肺，<br/>
 而是因为你早就想清楚了一件事：<br/>
@@ -389,11 +491,24 @@ const SPRITES = [
 还能分给大家一些力气的人。这份轻盈，是你给周围人最好的礼物之一。<br/>
 <div class="blkw">给自己的礼物：继续当你自己——<br/>
 这个世界需要更多像你这样，能让大家喘口气的存在🦈</div>`,
+     low:`<span class="hl">风铃鲨型人格</span>，你身上有一种让人羡慕的特质：不容易被压垮。<br/><br/>
+<div class="blk">也许你偶尔也会焦虑，偶尔也有睡不好的夜晚——<br/>
+但你有一个别人没那么容易有的能力：<br/>
+<strong>过一阵子，你就能把自己捋回来。</strong><br/>
+不用别人推，你自己就能找到那个轻盈的状态。</div>
+你可能有时候会被"应该更努力"或者"应该更焦虑一点"这样的声音烦扰，<br/>
+觉得自己是不是太随性、太不紧张了。<br/>
+但真相是：那份从容，不是懒，是一种很难习得的处世能力。<br/><br/>
+你不需要用焦虑证明自己在认真。<br/>
+你轻盈地活着，也可以做好很多事情。<br/>
+<div class="blkw">给自己的礼物：不要被"应该紧张"的声音说服——<br/>
+你的节奏，就是你的节奏🦈</div>`
+   },
    shareQuip:'我的精灵人格是风铃鲨！快乐哲学家，不内耗是门真本事🦈 来测测你的精灵？'},
 
   {id:'huoshen',name:'火神',attr:'火系',emoji:'🔥',image:'images/huoshen.jpg',theme:'theme-fire',
    tag:'义气担当 · 朋友有难二话不说',
-   keywords:{G:8,W:8,F:5,E:5,P:1},
+   keywords:{G:9,W:9,F:5,E:4,P:1},
    dims:[
      {label:'义气指数',score:10,color:'#f44336',comment:'MAX'},
      {label:'热血值',score:9,color:'#ff7043',comment:'极高'},
@@ -401,11 +516,15 @@ const SPRITES = [
      {label:'冷静计划',score:2,color:'#64b5f6',comment:'极低'},
      {label:'佛系程度',score:1,color:'#81c784',comment:'稀缺'}
    ],
-   traits:['义气第一','热血不退','朋友优先','先干再说','自带主角气场'],
-   talents:['让整个朋友圈感到"被罩着"的安全感','用真实的热情感染所有人的能力','在别人最脆弱时准时出现的本能'],
-   quote:'「你有什么难处？说，我来。不用谢，咱们是朋友，这话以后别再说了。」',
+   traits:{
+     high:['义气第一','朋友优先','自带主角气场'],
+     low:['热血不退','先干再说','关键时刻绝不缺席']
+   },
+   talents:['让整个朋友圈感到"被罩着"的安全感','用真实的热情感染所有人的能力','在别人最脆弱时准时出现的本能','把"没事，有我"说得让人真的放心的能力'],
+   quotes:['「你有什么难处？说，我来。不用谢，咱们是朋友，这话以后别再说了。」','「我不问那么多，我就知道你现在需要有人在。好，我在了。」'],
    motto:'「你的义气，是你给这个世界最真实的礼物。」——火神型认证',
-   desc:`<span class="hl">火神型人格</span>，是那种"朋友一句话，二话不说就来了"的存在。<br/><br/>
+   desc:{
+     high:`<span class="hl">火神型人格</span>，是那种"朋友一句话，二话不说就来了"的存在。<br/><br/>
 <div class="blk">你的热血是真的，你的义气也是真的。<br/>
 在一个越来越讲究"边界感"的时代，<br/>
 你还是那个听到朋友有难会直接放下手上的事往前冲的人——<br/>
@@ -417,11 +536,24 @@ const SPRITES = [
 那个样子，才是你最真实、最让人感动的样子。<br/>
 <div class="blkw">给自己的礼物：也记得好好爱惜自己——<br/>
 你能一直热血，是因为你足够强壮。要继续强壮下去🔥</div>`,
+     low:`<span class="hl">火神型人格</span>，你身上有一份义气，在真正重要的时刻才会完全点燃。<br/><br/>
+<div class="blk">你可能不是那种每时每刻都在冲锋的人，<br/>
+但有一种情况会让你完全不一样——<br/>
+<strong>当你在乎的人遇到麻烦，你会比任何人都先动。</strong><br/>
+那一刻的你，是最真实的火神型人格。</div>
+你对人情有一种本能的感知——<br/>
+谁在假装没事，谁真的撑不住了，你往往能感觉到。<br/>
+而且你不会只是感觉到，你会做点什么。<br/><br/>
+也许不是每次都轰轰烈烈，但你在场这件事本身，<br/>
+已经给了很多人真实的安全感。<br/>
+<div class="blkw">给自己的礼物：记住那些你义无反顾的瞬间——<br/>
+那才是最真实的你🔥</div>`
+   },
    shareQuip:'我的精灵人格是火神！义气担当，朋友有难二话不说🔥 来测测你的精灵？'},
 
   {id:'molikat',name:'魔力猫',attr:'草系',emoji:'🐱',image:'images/molikat.jpg',theme:'theme-grass',
    tag:'草系隐士 · 看起来不在线其实全知道',
-   keywords:{P:8,I:7,C:7,F:4,L:2},
+   keywords:{P:8,I:8,C:8,F:3,L:1},
    dims:[
      {label:'佛系指数',score:9,color:'#66bb6a',comment:'极高'},
      {label:'独立自持',score:8,color:'#81c784',comment:'高'},
@@ -429,11 +561,15 @@ const SPRITES = [
      {label:'社交意愿',score:3,color:'#ce93d8',comment:'低'},
      {label:'热血冲动',score:2,color:'#ff7043',comment:'极低'}
    ],
-   traits:['佛系高手','边界感天花板','慵懒不等于软弱','内心最清醒','关键时刻突然上线'],
-   talents:['"随便"两个字背后的精确判断力','知道哪些人值得认真、哪些事不值得消耗','让人不知不觉中感到放松的独特气场'],
-   quote:'「都行，你决定就好——不过这件事不行，这个我认为得这样。」',
+   traits:{
+     high:['佛系高手','边界感天花板','关键时刻突然上线'],
+     low:['慵懒不等于软弱','内心最清醒','低调藏着真章']
+   },
+   talents:['"随便"两个字背后的精确判断力','知道哪些人值得认真、哪些事不值得消耗','让人不知不觉中感到放松的独特气场','在别人都慌的时候静静给出最准的那句话'],
+   quotes:['「都行，你决定就好——不过这件事不行，这个我认为得这样。你听我说完。」','「我平时不怎么说话，但你知道我一直都在看。你做得不错，真的。」'],
    motto:'「看起来不在线，其实一直在线。只是只为重要的事上线。」——魔力猫型认证',
-   desc:`<span class="hl">魔力猫型人格</span>，是那种"你以为ta不在乎，其实ta什么都知道"的存在。<br/><br/>
+   desc:{
+     high:`<span class="hl">魔力猫型人格</span>，是那种"你以为ta不在乎，其实ta什么都知道"的存在。<br/><br/>
 <div class="blk">你的"随便"不是真的随便——<br/>
 是你在快速评估"这件事重要吗"之后给出的答案。<br/>
 如果不重要，你真的随便；<br/>
@@ -443,16 +579,27 @@ const SPRITES = [
 这让你有更多能量留给真正重要的事和真正重要的人。<br/>
 你懒得向人解释自己，<br/>
 但那些真正了解你的人都知道：<br/>
-你从来不是真的"无所谓"，你只是把认真留给了值得的地方。<br/><br/>
-你有一种难得的清醒——不被外界的噪声轻易带走，<br/>
-始终知道自己真正想要什么。<br/>
+你从来不是真的"无所谓"，你只是把认真留给了值得的地方。<br/>
 <div class="blkw">给自己的礼物：偶尔让别人多了解你一点——<br/>
 你的内心比外表精彩得多，值得被更多人看见🐱</div>`,
+     low:`<span class="hl">魔力猫型人格</span>，你身上有一种别人很难复制的清醒感。<br/><br/>
+<div class="blk">你不一定是房间里最活跃的人，<br/>
+但你往往是最早看清楚"这件事值不值得"的那个。<br/>
+<strong>这种判断力不是后天刻意练出来的，是你本来就有的东西。</strong></div>
+你可能有时候会觉得自己"太冷淡"或者"不够热情"，<br/>
+会担心别人觉得你不在意。<br/>
+但其实你只是把精力留给了真正重要的地方——<br/>
+而那些你认真对待的事情和人，都知道你有多认真。<br/><br/>
+不是所有人都需要时刻在线，<br/>
+有时候最关键的一句话，是最安静的那个人说出来的。<br/>
+<div class="blkw">给自己的礼物：不用假装更热情——<br/>
+你的方式，自有它的分量🐱</div>`
+   },
    shareQuip:'我的精灵人格是魔力猫！草系隐士，看起来不在线其实全知道🐱 来测测你的精灵？'},
 
   {id:'shuiling',name:'水灵',attr:'水系',emoji:'💧',image:'images/shuiling.jpg',theme:'theme-water',
    tag:'情绪翻译官 · 听见你没说出口的话',
-   keywords:{S:10,F:8,I:5,G:4,P:3},
+   keywords:{S:10,F:8,I:6,G:4,L:2},
    dims:[
      {label:'感知共情',score:10,color:'#29b6f6',comment:'MAX'},
      {label:'情绪感知',score:10,color:'#4fc3f7',comment:'MAX'},
@@ -460,11 +607,15 @@ const SPRITES = [
      {label:'行动爆发',score:3,color:'#ff7043',comment:'低'},
      {label:'外向表达',score:4,color:'#ce93d8',comment:'中低'}
    ],
-   traits:['共情天花板','最佳倾听者','情绪感知超灵敏','温柔里有钢铁','让人觉得被真懂了'],
-   talents:['在别人还没开口时就感知到情绪的第六感','让人说出平时说不出来的话的独特安全感','把"我没事"翻译成真实感受的能力'],
-   quote:'「你不用说得很完整，我听得出来你在说什么。慢慢来，我不着急。」',
+   traits:{
+     high:['共情天花板','情绪感知超灵敏','让人觉得被真懂了'],
+     low:['最佳倾听者','温柔里有钢铁','安静但什么都感受到了']
+   },
+   talents:['在别人还没开口时就感知到情绪的第六感','让人说出平时说不出来的话的独特安全感','把"我没事"翻译成真实感受的能力','让人在哭出来之后觉得被接住了而不是更难堪的能力'],
+   quotes:['「你不用说得很完整，我听得出来你在说什么。慢慢来，我不着急，你说多少我接多少。」','「你今天其实挺不容易的，对吧。我感觉到了。不用装没事——在我这里不用。」'],
    motto:'「你让人感到被真正理解——这是最难给出的礼物。你给出来了。」——水灵型认证',
-   desc:`<span class="hl">水灵型人格</span>，拥有这个世界最珍贵的能力之一：<strong>让人感到被真正理解</strong>。<br/><br/>
+   desc:{
+     high:`<span class="hl">水灵型人格</span>，拥有这个世界最珍贵的能力之一：<strong>让人感到被真正理解</strong>。<br/><br/>
 <div class="blk">你的共情不是表演出来的——是真实的、细腻的感知能力。<br/>
 朋友说"我没事"，你能感受到那两个字背后的重量；<br/>
 有人沉默，你能区分是哪种沉默。<br/>
@@ -473,10 +624,22 @@ const SPRITES = [
 只是很多人只看见了前者，忽略了后者。<br/>
 你比大多数人更清楚那些深藏在言语之下的东西，<br/>
 这让你成为很多人的港湾——<br/>
-<strong>那种无论什么时候靠过来都不会被推开的港湾。</strong><br/><br/>
-能成为这样的存在，是一件很了不起的事。<br/>
+<strong>那种无论什么时候靠过来都不会被推开的港湾。</strong><br/>
 <div class="blkw">给自己的礼物：也允许自己有不想感知的时刻——<br/>
 你不必时刻都是别人的港湾，你也可以是自己的🌊💧</div>`,
+     low:`<span class="hl">水灵型人格</span>，你有一种安静而真实的感知能力，只是还没完全打开。<br/><br/>
+<div class="blk">你可能不总是主动说出来，但你感受到的，往往比别人以为的多得多。<br/>
+有人情绪不对，你会注意到；<br/>
+有人在强撑，你也能察觉——<br/>
+<strong>只是你有时候不确定要不要说出来，怕打扰，怕说错。</strong></div>
+那种"我感觉到了但我没说"的时刻，<br/>
+其实很多时候对方也感受到了你的关注。<br/>
+你不需要说出完美的话，你只需要在场。<br/><br/>
+你的温柔是真实的，你的感知也是真实的——<br/>
+慢慢来，让它们以你舒服的方式流出来就好。<br/>
+<div class="blkw">给自己的礼物：相信你感受到的东西——<br/>
+那份感知力，是你最珍贵的天赋之一💧</div>`
+   },
    shareQuip:'我的精灵人格是水灵！情绪翻译官，听见你没说出口的话💧 来测测你的精灵？'}
 ];
 
@@ -485,41 +648,40 @@ const SPRITES = [
 // 每只精灵平均获得12票的机会（30题×4选项=120票，120/10=12）
 // ============================================================
 const QUESTIONS = [
-  {dim:'第一章·入学',text:'初入魔法学院，你第一眼会看向哪里？',options:['A. 最强导师','B. 同学们','C. 神秘角落','D. 学院公告'],weights:[{W:3,G:1},{E:3,S:1},{I:3,C:1},{T:3,J:1}]},
-  {dim:'第一章·入学',text:'进入教室你选择哪个座位？',options:['A. 第一排','B. 靠窗位','C. 后排角落','D. 朋友旁边'],weights:[{J:3,T:1},{I:2,F:1},{P:3,C:1},{E:2,G:2}]},
-  {dim:'第一章·入学',text:'导师点名让你自我介绍时，你会？',options:['A. 自信发言','B. 简短介绍','C. 幽默活跃气氛','D. 低调带过'],weights:[{E:3,W:1},{C:2,I:1},{L:3,E:1},{I:3,P:1}]},
-  {dim:'第一章·入学',text:'第一次魔法测试失败后你会？',options:['A. 立刻重试','B. 复盘问题','C. 请教导师','D. 明天再说'],weights:[{W:3},{T:3,J:1},{G:2,S:2},{P:3,L:1}]},
-  {dim:'第一章·入学',text:'你更想加入哪种课程？',options:['A. 战斗课','B. 治愈课','C. 研究课','D. 探险课'],weights:[{W:3},{F:3,S:2},{T:3,J:2},{X:3,L:1}]},
-  {dim:'第一章·入学',text:'第一次小组作业你更像？',options:['A. 队长','B. 智囊','C. 执行者','D. 气氛担当'],weights:[{G:3,E:1},{T:3},{J:3,C:1},{L:3,E:1}]},
+  {dim:'第一章·入学',text:'初入魔法学院，你第一眼会看向哪里？',options:['A. 直奔传说中最强的那位导师，想知道他长什么样、有多强','B. 扫一圈同学的脸，快速判断哪些人看起来好相处、能成为队友','C. 注意到走廊尽头那扇没人靠近的门，或者角落里奇怪的符文刻印','D. 找到公告栏，把课程表、规则和考核说明从头到尾看个仔细'],weights:[{W:3,G:1},{E:3,S:1},{I:3,C:1},{T:3,J:1}]},
+  {dim:'第一章·入学',text:'进入教室你选择哪个座位？',options:['A. 直接坐第一排正中间，离导师最近，什么都能看清楚','B. 靠窗的位置，一边听课一边能看见外面的天空发发呆','C. 最后一排角落，背靠墙壁，整个教室尽收眼底，安全感满分','D. 管什么好位置，先找到认识的人坐旁边，有伴才是最重要的'],weights:[{J:3,T:1},{I:2,F:1},{P:3,C:1},{E:2,G:2}]},
+  {dim:'第一章·入学',text:'导师点名让你自我介绍时，你会？',options:['A. 起身站直，声音洪亮地说完名字、特长和目标，眼神扫过全场','B. 简短说出名字和一句话，点到为止，坐下来觉得刚好','C. 顺手抖个小包袱或者说句冷笑话，让气氛稍微轻松一点再坐下','D. 小声说个名字就完事，最好所有人下一秒就忘了刚才有人说过话'],weights:[{E:3,W:1},{C:2,I:1},{L:3,E:1},{I:3,P:1}]},
+  {dim:'第一章·入学',text:'第一次魔法测试失败后你会？',options:['A. 当场就要求再测一次，输了就是没发挥好，现在就要证明自己','B. 找个安静角落把整个过程从头复盘，搞清楚每一步哪里出了问题再重来','C. 主动找导师和同学，把失败过程一五一十说出来，听听大家的看法','D. 先去操场散散步放空一下，等心情完全恢复再决定下一步怎么办'],weights:[{W:3},{T:3,J:1},{G:2,S:2},{P:3,L:1}]},
+  {dim:'第一章·入学',text:'你更想加入哪种课程？',options:['A. 战斗实战课，每天对练，用拳头和魔法说话，越打越强','B. 治愈与感知课，学会读懂精灵情绪，用温柔解决一切','C. 魔法研究课，泡在图书馆和实验室里，把每个技能的原理搞得明明白白','D. 野外探险课，每次上课地点都不一样，充满意外和惊喜'],weights:[{W:3},{F:3,S:2},{T:3,J:2},{X:3,L:1}]},
+  {dim:'第一章·入学',text:'第一次小组作业，你自然而然变成了？',options:['A. 那个站出来说"我来带队"的人，开始分配任务','B. 默默坐在角落研究方案，等大家吵完再提出最优解','C. 埋头把分到手的任务做到最好，不多说废话只看结果','D. 到处跑来跑去给大家倒水递零食，让小组气氛别太紧绷'],weights:[{G:3,E:1},{T:3},{J:3,C:1},{L:3,E:1}]},
 
-  {dim:'第二章·训练',text:'导师带你进入森林训练，你第一反应？',options:['A. 兴奋','B. 警惕','C. 好奇','D. 放松'],weights:[{W:3,L:1},{C:3},{X:3},{P:3}]},
-  {dim:'第二章·训练',text:'队友落单时你会？',options:['A. 立刻去找','B. 冷静判断方向','C. 呼叫导师','D. 原地等待'],weights:[{G:3,W:1},{T:3},{S:2,G:1},{P:3}]},
-  {dim:'第二章·训练',text:'面对突发袭击你会？',options:['A. 正面迎战','B. 指挥队友','C. 找弱点','D. 保护后排'],weights:[{W:3},{G:3,J:1},{T:3},{F:3,G:1}]},
-  {dim:'第二章·训练',text:'导师夸奖你最可能因为？',options:['A. 勇敢','B. 细心','C. 稳定','D. 温柔'],weights:[{W:3},{S:3},{C:3,J:1},{F:3}]},
-  {dim:'第二章·训练',text:'你最擅长的训练方式？',options:['A. 重复实战','B. 分析战报','C. 感知精灵情绪','D. 轻松成长'],weights:[{W:3},{T:3},{S:3,F:1},{P:3,L:1}]},
-  {dim:'第二章·训练',text:'导师布置额外任务时？',options:['A. 马上做','B. 制定计划','C. 先观察别人','D. 看心情'],weights:[{J:3},{T:3,J:1},{I:3},{X:3,P:1}]},
+  {dim:'第二章·训练',text:'导师带你进入森林训练，你第一反应？',options:['A. 血液瞬间沸腾，恨不得马上冲进去，有什么就打什么','B. 本能地停下来扫视四周，默默记录地形、气味和可能藏着危险的地方','C. 回头确认所有队友都跟紧了，留意有没有人走散或者表情不对','D. 直觉告诉你往那条有点奇怪、看起来没人走过的路走，就是那里'],weights:[{W:3,L:1},{C:3},{X:3},{P:3}]},
+  {dim:'第二章·训练',text:'队友突然走散找不到人了，你会？',options:['A. 二话不说原路返回去找，就算绕远路也要把人找回来','B. 冷静分析队友最后出现的位置，推算他最可能去了哪个方向','C. 大声呼叫导师，这种情况交给有经验的人处理才最稳妥','D. 站在原地等，他肯定会自己回来的，乱跑才会越找越乱'],weights:[{G:3,W:1},{T:3},{S:2,G:1},{P:3}]},
+  {dim:'第二章·训练',text:'训练途中突然遭到野生精灵袭击，你第一反应是？',options:['A. 挡在队友前面正面迎战，先把威胁吸引到自己身上再说','B. 快速环顾队友位置，开始大声指挥大家配合，别让阵型乱掉','C. 瞬间冷静下来，盯着对方找破绽，攻击节奏里一定有空隙','D. 把最脆弱的队友护到背后，先确保没人受伤再考虑反击'],weights:[{W:3},{G:3,J:1},{T:3},{F:3,G:1}]},
+  {dim:'第二章·训练',text:'结束后导师单独夸了你，最可能是因为什么？',options:['A. 你在最危险的时候第一个冲上去，那份胆量让全队都稳住了','B. 你注意到了别人都没发现的细节，那个判断救了整个小队','C. 无论多混乱，你始终保持状态稳定，从没有慌过一下','D. 你对队友情绪的照顾，让整个小队在高压下没有人崩溃'],weights:[{W:3},{S:3},{C:3,J:1},{F:3}]},
+  {dim:'第二章·训练',text:'你觉得自己提升最快的训练方式是？',options:['A. 反复实战，哪怕被打趴下十次，第十一次一定能赢','B. 认真研读每场战斗的数据和战报，找规律找漏洞','C. 和精灵长时间相处，感受它的情绪和状态，找到默契','D. 根本不刻意练，就在轻松的日子里自然而然地进步'],weights:[{W:3},{T:3},{S:3,F:1},{P:3,L:1}]},
+  {dim:'第二章·训练',text:'导师临时加派了额外任务，你的反应是？',options:['A. 已经开始做了，边听边行动，不需要等导师说完','B. 先在脑子里快速拆解任务，列好步骤顺序再动手','C. 悄悄看看其他人是什么反应，参考一下再决定怎么做','D. 看今天状态怎么样，状态好就认真做，状态差就随便过去'],weights:[{J:3},{T:3,J:1},{I:3},{X:3,P:1}]},
 
-  {dim:'第三章·捕捉',text:'遇见第一只野生精灵，你会？',options:['A. 直接收服','B. 温柔靠近','C. 观察属性','D. 等它先动'],weights:[{W:3},{F:3,S:1},{T:3},{C:3}]},
-  {dim:'第三章·捕捉',text:'两只稀有精灵同时出现时？',options:['A. 选最强','B. 选最契合','C. 选最稀有','D. 随缘'],weights:[{W:3},{G:2,F:2},{T:2,X:2},{P:3}]},
-  {dim:'第三章·捕捉',text:'精灵受伤你会？',options:['A. 自己挡伤害','B. 治疗它','C. 找安全点','D. 让它休息'],weights:[{G:3},{F:3,S:1},{T:3},{P:3}]},
-  {dim:'第三章·捕捉',text:'精灵不听指挥时？',options:['A. 强势压制','B. 沟通理解','C. 重新训练','D. 先冷静'],weights:[{W:3},{S:3,F:1},{J:3},{C:3}]},
-  {dim:'第三章·捕捉',text:'你更看重精灵？',options:['A. 战力','B. 羁绊','C. 成长空间','D. 个性'],weights:[{W:3},{G:3,F:1},{J:3},{X:3}]},
-  {dim:'第三章·捕捉',text:'第一次成功收服后？',options:['A. 立刻训练','B. 好好陪伴','C. 研究技能','D. 庆祝'],weights:[{J:3},{F:3},{T:3},{L:3}]},
+  {dim:'第三章·捕捉',text:'遇见第一只野生精灵，你会？',options:['A. 时机就是现在，立刻扔出精灵球，犹豫只会让机会跑掉','B. 先悄悄打开图鉴查属性和技能弱点，没有信息的情况下绝不乱动','C. 缓慢蹲下来，伸出手保持静止，用最温柔的方式等它决定要不要靠近','D. 先退到树后观察它有没有主动往人的方向走，看它的性格再决定怎么做'],weights:[{W:3},{T:3},{F:3,S:1},{C:3}]},
+  {dim:'第三章·捕捉',text:'两只稀有精灵同时出现，你只能选一只，你会？',options:['A. 选那只看起来更能打的，战力才是硬道理，羁绊以后再培养','B. 看哪只和自己更有眼缘，说不清楚但就是感觉它是为我来的','C. 查一下哪只更稀有、更难再遇到，选错了会后悔一辈子的','D. 闭眼随便指一只，缘分这种事强求不来，指哪只就是哪只'],weights:[{W:3},{G:2,F:2},{T:2,X:2},{P:3}]},
+  {dim:'第三章·捕捉',text:'战斗中精灵受伤了，你会怎么做？',options:['A. 冲上去用自己的身体帮它挡下下一击，受伤的不能是它','B. 立刻掏出药水冲过去治疗，先把它的血量补回来再说别的','C. 快速找到场上最安全的角落，拉着它撤到那里再处理伤口','D. 让它先退下来休息，别硬撑，养好了再上比带伤作战强'],weights:[{G:3},{F:3,S:1},{T:3},{P:3}]},
+  {dim:'第三章·捕捉',text:'精灵突然不听指挥、对你爱搭不理，你会？',options:['A. 态度强硬地让它知道谁说了算，松懈了就要立规矩','B. 蹲下来看着它的眼睛，试着弄懂它今天到底在闹什么情绪','C. 重新从基础指令开始系统训练，把之前的漏洞补掉','D. 给彼此都冷静一下，过一会儿再来，强行沟通效果也不好'],weights:[{W:3},{S:3,F:1},{J:3},{C:3}]},
+  {dim:'第三章·捕捉',text:'选精灵时你最看重哪一点？',options:['A. 战斗数值要高，输出要猛，上了战场能打才是硬道理','B. 要跟自己有感情连接，那种一眼就觉得"就是你了"的感觉','C. 要有成长空间，现在弱没关系，只要能持续进化就够了','D. 性格得有意思，越怪越有个性越好，千篇一律的精灵没意思'],weights:[{W:3},{G:3,F:1},{J:3},{X:3}]},
+  {dim:'第三章·捕捉',text:'第一次成功收服精灵，你做的第一件事是？',options:['A. 马上开始训练计划，新成员要尽快融入战力体系','B. 把它抱回去，好好陪它待一天，让它先适应新环境','C. 打开图鉴研究它的全部技能树，把每个招式的原理搞清楚','D. 拉着朋友大声宣布这件事，今天必须好好庆祝一下'],weights:[{J:3},{F:3},{T:3},{L:3}]},
 
-  {dim:'第四章·成长',text:'连续失败三次后？',options:['A. 越战越勇','B. 调整战术','C. 求助导师','D. 休息调整'],weights:[{W:3},{T:3},{S:2,G:1},{P:3}]},
-  {dim:'第四章·成长',text:'队友情绪低落时？',options:['A. 鼓励','B. 分析原因','C. 安静陪伴','D. 逗他开心'],weights:[{G:3},{T:3},{F:3},{L:3}]},
-  {dim:'第四章·成长',text:'比赛前夜你在做什么？',options:['A. 加练','B. 复盘','C. 放松心态','D. 睡觉'],weights:[{W:3},{J:3},{C:3},{P:3}]},
-  {dim:'第四章·成长',text:'你最强成长属性？',options:['A. 爆发','B. 稳定','C. 感知','D. 适应'],weights:[{W:3},{J:3},{S:3},{X:3}]},
-  {dim:'第四章·成长',text:'面对强敌你更像？',options:['A. 战士','B. 军师','C. 守护者','D. 奇兵'],weights:[{W:3},{T:3},{G:3},{X:3}]},
-  {dim:'第四章·成长',text:'精灵进化时你最开心的是？',options:['A. 战力提升','B. 感情更深','C. 新技能','D. 外形变化'],weights:[{W:3},{F:3},{T:3},{L:3}]},
+  {dim:'第四章·成长',text:'已经连续失败三次了，你现在的状态是？',options:['A. 反而越来越亢奋，失败算什么，第四次就是赢回来的机会','B. 已经在脑子里把三次失败逐帧拆解，找到规律准备换打法','C. 主动去找导师或经验更丰富的人聊聊，借助外脑来突破','D. 先停下来好好休息，带着焦虑硬冲只会第四次继续输'],weights:[{W:3},{T:3},{S:2,G:1},{P:3}]},
+  {dim:'第四章·成长',text:'队友情绪低落时？',options:['A. 直接走过去拍拍肩膀，告诉他失败没什么大不了，振作起来继续干','B. 坐下来帮他把这次失败的每个环节拆解清楚，找到可以改变的具体点','C. 什么也不说，就安静地坐在他旁边，让他知道有人在就够了','D. 想办法把他拉出去，吃点好的或者去做件轻松的事，先让心情松动再说'],weights:[{G:3},{T:3},{F:3},{L:3}]},
+  {dim:'第四章·成长',text:'明天就是大赛了，今晚你在干什么？',options:['A. 抓紧最后几个小时加练，临时抱佛脚也要多准备一点','B. 把今天的战斗录像和数据重新过一遍，再查漏补缺','C. 什么都不想，泡个澡听个歌，把状态调整到最平稳','D. 九点前上床睡觉，精力才是明天最重要的资本'],weights:[{W:3},{J:3},{C:3},{P:3}]},
+  {dim:'第四章·成长',text:'你觉得自己最大的成长优势是什么？',options:['A. 爆发力，关键时刻能超水平发挥，压力越大越猛','B. 稳定性，不管什么情况都能保持输出，从不崩盘','C. 感知力，能比别人早一步察觉到变化和危险信号','D. 适应力，任何环境任何规则，总能找到自己的节奏'],weights:[{W:3},{J:3},{S:3},{X:3}]},
+  {dim:'第四章·成长',text:'面对一个比你强很多的对手，你更像？',options:['A. 战士——不管差距多大，上去打就是了，赢在气势','B. 军师——研究对方所有弱点，制定最优策略再出手','C. 守护者——先保证队友不出事，输赢是其次的事','D. 奇兵——不走寻常路，出其不意，让对方完全猜不透'],weights:[{W:3},{T:3},{G:3},{X:3}]},
+  {dim:'第四章·成长',text:'看着精灵发光进化，你心里最大的感受是？',options:['A. 热血沸腾，战力又上一个台阶，接下来没什么打不过了','B. 心里软了一下，感觉我们在一起变得更好了，很感动','C. 迫不及待想看新技能列表，研究新形态的战术空间','D. 哇这个外形也太好看了，站在那里就是移动的颜值担当'],weights:[{W:3},{F:3},{T:3},{L:3}]},
 
-  {dim:'第五章·Boss战',text:'最终Boss出现时你会？',options:['A. 立刻正面迎战','B. 先观察Boss技能机制','C. 快速指挥队友站位','D. 留在后方保护受伤队友'],weights:[{W:3},{T:3},{G:3,J:1},{F:3,G:1}]},
-  {dim:'第五章·Boss战',text:'Boss释放全屏技能时？',options:['A. 硬抗','B. 找破绽','C. 保护队友','D. 迅速闪避'],weights:[{W:3},{T:3},{G:3},{X:3}]},
-  {dim:'第五章·Boss战',text:'最后一击你选择？',options:['A. 极限输出','B. 联合技','C. 控制技','D. 觉醒技'],weights:[{W:3},{G:3},{T:3},{X:3}]},
-  {dim:'第五章·Boss战',text:'胜利后你最在意？',options:['A. 荣耀','B. 队友','C. 成长','D. 平静'],weights:[{E:3},{G:3},{J:3},{C:3}]},
-  {dim:'第五章·Boss战',text:'如果失败了你会？',options:['A. 再来','B. 复盘','C. 陪队友','D. 调整心态'],weights:[{W:3},{T:3},{F:3},{P:3}]},
-  {dim:'第五章·Boss战',text:'最终你想成为什么样的人？',options:['A. 最强者','B. 守护者','C. 智者','D. 自由者'],weights:[{W:3},{G:3},{T:3},{X:3}]}
- ];
+  {dim:'第五章·Boss战',text:'最终Boss出现时你会？',options:['A. 二话不说直接冲上去正面硬抗，先把Boss的注意力全拉到自己身上','B. 强迫自己冷静三秒，把Boss的技能循环和规律在脑子里过一遍再行动','C. 不管Boss多强，先大声指挥队友站好位置，保证没人暴露在危险区域里','D. 不急着出手，在战场边缘随机应变，等到Boss露出真正的破绽再一击致命'],weights:[{W:3},{T:3},{G:3,J:1},{F:3,G:1}]},
+  {dim:'第五章·Boss战',text:'Boss释放全屏大招，所有人都要被命中，你的反应是？',options:['A. 硬抗，就站在原地让它打，打完了继续输出，我耗得起','B. 眼睛死盯着大招的动作细节，这招里面一定有破绽或者空隙','C. 把最脆弱的队友拉到自己身边，用自己的位置帮他档一档','D. 身体比大脑更快，已经闪开了，凭直觉找到了那个死角'],weights:[{W:3},{T:3},{G:3},{X:3}]},
+  {dim:'第五章·Boss战',text:'Boss血量见底，最后一击你会选择用什么结束战斗？',options:['A. 极限爆发，把所有积蓄的力量全部砸出去，干净利落','B. 和队友打出联合技，最后一刻也要一起，这才算赢得漂亮','C. 用控制技锁住它，让它动弹不得再慢慢磨掉，稳比快重要','D. 等待那个玄之又玄的时机，触发觉醒状态，让结局留点传奇色彩'],weights:[{W:3},{G:3},{T:3},{X:3}]},
+  {dim:'第五章·Boss战',text:'打倒Boss之后，你第一时间在意的是什么？',options:['A. 这场胜利意味着什么，自己又往最强者的位置近了多少','B. 回头看看每个队友的状态，有没有人受伤，有没有人还没缓过来','C. 这场战斗让我成长了多少，下次遇到更强的敌人能不能扛住','D. 终于结束了，可以安静下来了，心里只剩下一种平静的满足感'],weights:[{E:3},{G:3},{J:3},{C:3}]},
+  {dim:'第五章·Boss战',text:'如果最终没能打倒Boss，你会怎么面对这次失败？',options:['A. 当场就想再来一次，失败的感觉让我更想赢，现在就重新开始','B. 冷静坐下来，把整场战斗复盘一遍，找到下次能突破的关键点','C. 先去陪陪那些因为失败而情绪很差的队友，大家一起扛才能走出来','D. 先让自己彻底放松，不强迫自己消化，心态调整好了才能重新出发'],weights:[{W:3},{T:3},{F:3},{P:3}]},
+  {dim:'第五章·Boss战',text:'走到旅途最后，你最想成为的是哪种存在？',options:['A. 这片大陆上最强的精灵训练师，让所有人都记住这个名字','B. 那种在最危险时刻第一个挡在前面的人，守护比胜利更重要','C. 被大家信任的智者，每当局面最难时，大家都会来问你怎么办','D. 一个活得很自由的人，走哪里是哪里，没有计划才是最好的计划'],weights:[{W:3},{G:3},{T:3},{X:3}]}];
 
 const TAGLINES=['本测试基于精灵共鸣波动理论 · 娱乐优先','精灵档案局认证 · 结果永久有效','共鸣频率计算完毕 · 档案已归档','科学严谨度：★☆☆☆☆（一颗星还是多给的）','如结果不满意可无限重测 · 精灵不会评判你','测试结果不代表洛克王国官方立场','认真对待结果的人 · 通常结果都很准','本测试由精灵档案局授权发布（不是真的）'];
 
@@ -567,56 +729,115 @@ function computeResult(){
 }
 
 function matchSprite(){
-  const ranked = SPRITES.map(sp=>{
-    let score = 0;
-    for(const [d,v] of Object.entries(sp.keywords)){
-      score += (scores[d]||0)*v;
-    }
-    return {sp,score};
-  }).sort((a,b)=>b.score-a.score);
+  const s = scores;
+  const g = k => s[k]||0;
 
-  const top3 = ranked.slice(0,3);
+  // ============================================================
+  // 第一层：四大人格主轴得分
+  // 每个轴的核心维度加权，防止边缘维度污染主轴
+  // ============================================================
+  const axisW   = g('W')*2 + g('E');                    // 热血行动轴：音速犬 / 拉特 / 火神
+  const axisGFS = g('G')*2 + g('S')*2 + g('F');         // 守护感情轴：里奥 / 粉粉星 / 水灵
+  const axisTJ  = g('T')*2 + g('J')*2 + g('C');         // 理性执行轴：机械方方
+  const axisPC  = g('P')*2 + g('C')*2 + g('I') + g('X'); // 省电自由轴：风铃鲨 / 奇丽叶 / 魔力猫
 
-  const totalWeight = 60 + 25 + 15;
-  const rand = Math.random()*totalWeight;
+  // 找出最高主轴（平局时用次维度打破）
+  const axes = [
+    { name:'W',   score: axisW   },
+    { name:'GFS', score: axisGFS },
+    { name:'TJ',  score: axisTJ  },
+    { name:'PC',  score: axisPC  }
+  ].sort((a,b) => b.score - a.score);
 
-  if(rand < 60) return top3[0].sp;
-  if(rand < 85) return top3[1].sp;
-  return top3[2].sp;
+  const topAxis  = axes[0].name;
+  const gap      = axes[0].score - axes[1].score; // 主轴领先优势
+
+  // ============================================================
+  // 第二层：组内细分流
+  // ============================================================
+
+  // —— 热血行动轴 W ——
+  // 拉特：竞争者，E社交+T理性更突出，喜欢赢但讲策略
+  // 火神：义气型，G守护+W热血，重情重义冲在前
+  // 音速犬：纯行动先锋，W碾压一切，最简单最直接
+  if(topAxis === 'W'){
+    const isLate   = g('E') >= g('G') && g('T') >= g('F') && g('W') >= 6;
+    const isHuoshen= g('G') >= g('E') && g('W') + g('G') >= g('W') + g('T') && g('G') >= 4;
+    if(isLate)    return find('late');
+    if(isHuoshen) return find('huoshen');
+    return find('yinsujian');
+  }
+
+  // —— 守护感情轴 GFS ——
+  // 里奥：G守护为主，先保护再感受，行动力强的暖男
+  // 粉粉星：S感知+L乐天+外向，治愈型小太阳
+  // 水灵：S感知+F感性但偏内敛，深水共情者
+  if(topAxis === 'GFS'){
+    const gScore = g('G'), sScore = g('S');
+    if(gScore > sScore) return find('liao');         // 守护 > 感知 → 里奥
+    if(g('L') >= g('I')) return find('fenfenxing');  // 感知主+乐天 → 粉粉星
+    return find('shuiling');                          // 感知主+内敛 → 水灵
+  }
+
+  // —— 理性执行轴 TJ ——
+  // 唯一精灵，直接归宿
+  if(topAxis === 'TJ'){
+    return find('jixiefangfang');
+  }
+
+  // —— 省电自由轴 PC ——
+  // 风铃鲨：P佛系+L乐天，快乐不内耗，活得最轻盈
+  // 奇丽叶：C冷静+I内向为主导，深根稳定，P只是副产品
+  // 魔力猫：P+I+C三维混合，低调清醒，懒但精准
+  if(topAxis === 'PC'){
+    const lScore = g('L'), cScore = g('C'), iScore = g('I'), pScore = g('P');
+    if(lScore > cScore && lScore > iScore) return find('fenglingsha'); // 乐天最高 → 风铃鲨
+    if(cScore >= lScore && iScore >= pScore) return find('qiliye');    // 冷静+内向主导 → 奇丽叶
+    return find('molikat');                                             // 其余P+I混合 → 魔力猫
+  }
+
+  // ============================================================
+  // 兜底：主轴差距极小（各维度非常平均的用户）
+  // 按全维度直接选最高 keywords 点积的精灵
+  // ============================================================
+  let best = null, bestScore = -1;
+  for(const sp of SPRITES){
+    let sc = 0;
+    for(const [d,v] of Object.entries(sp.keywords)) sc += g(d)*v;
+    if(sc > bestScore){ bestScore = sc; best = sp; }
+  }
+  return best || SPRITES[0];
+
+  function find(id){ return SPRITES.find(sp=>sp.id===id) || SPRITES[0]; }
 }
 
 function showResult(sp){
   const pct=Math.floor(Math.random()*10)+88;
   const box=document.getElementById('res-sprite-img');
-  box.innerHTML=sp.image?`<img src="${sp.image}" alt="${sp.name}"/>`:`<span class="fe">${sp.emoji}</span>`;
+  box.innerHTML=`<span class="fe">${sp.emoji || '🌟'}</span>`;
   document.getElementById('res-name').textContent=sp.name;
-  document.getElementById('res-attr').textContent=sp.attr;
-  document.getElementById('res-tag').textContent='🏷️ '+sp.tag;
+  document.getElementById('res-attr').textContent=sp.attr || '未知属性';
+  document.getElementById('res-tag').textContent='🏷️ '+sp.tag || '未知标签';
+
+  // ── 共鸣深度计算 ──
   let total = Object.values(scores).reduce((a,b)=>a+b,0);
   let core = 0;
-  
-  for(const [d,v] of Object.entries(sp.keywords)){
-    core += scores[d] || 0;
-  }
-  
-  const ratio = core / total;
-  
-  let finalDesc = sp.desc;
-  
-  if(sp.personalityTexts){
-    if(ratio >= 0.42){
-      finalDesc = sp.personalityTexts.high;
-    }else if(ratio >= 0.30){
-      finalDesc = sp.personalityTexts.mid;
-    }else{
-      finalDesc = sp.personalityTexts.low;
-    }
-  }
-  
-  document.getElementById('res-desc').innerHTML = finalDesc;
-  document.getElementById('res-quote').innerHTML=sp.quote;
-  document.getElementById('res-motto').innerHTML=sp.motto;
+  for(const [d] of Object.entries(sp.keywords)) core += scores[d] || 0;
+  const ratio = total > 0 ? core / total : 0;
+  const tier = ratio >= 0.38 ? 'high' : 'low';  // 高/低两档
 
+  // ── 人格深度解读（二选一）──
+  const finalDesc = sp.desc && sp.desc[tier] ? sp.desc[tier] : (sp.desc || '暂无描述');
+  document.getElementById('res-desc').innerHTML = finalDesc;
+
+  // ── 精灵的话（二选一）──
+  const quoteIdx = tier === 'high' ? 0 : 1;
+  const finalQuote = Array.isArray(sp.quotes) ? sp.quotes[quoteIdx] : (sp.quote || '暂无语录');
+  document.getElementById('res-quote').innerHTML = finalQuote;
+
+  document.getElementById('res-motto').innerHTML = sp.motto || '暂无座右铭';
+
+  // ── 共鸣条动画 ──
   document.getElementById('res-resonance-fill').style.width='0%';
   document.getElementById('res-resonance-pct').textContent='▓░░░░░░░░░ 0%';
   setTimeout(()=>{
@@ -625,42 +846,58 @@ function showResult(sp){
     document.getElementById('res-resonance-pct').textContent='▓'.repeat(f)+'░'.repeat(10-f)+' '+pct+'%';
   },200);
 
+  // ── 五维能力档案（固定不变）──
   const dimsEl=document.getElementById('res-dims');
   dimsEl.innerHTML='';
-  sp.dims.forEach(d=>{
-    const r=document.createElement('div');
-    r.className='dim-row';
-    r.innerHTML=`<div class="dim-label">${d.label}</div>
-      <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:0%;background:${d.color}" data-t="${d.score*10}"></div></div>
-      <div class="dim-score">${d.score}/10</div>
-      <div class="dim-comment">${d.comment}</div>`;
-    dimsEl.appendChild(r);
-  });
-  setTimeout(()=>{
-    document.querySelectorAll('.dim-bar-fill').forEach(b=>{
-      b.style.transition='width 1.2s ease';b.style.width=b.dataset.t+'%';
+  if(sp.dims){
+    sp.dims.forEach(d=>{
+      const r=document.createElement('div');
+      r.className='dim-row';
+      r.innerHTML=`<div class="dim-label">${d.label}</div>
+        <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:0%;background:${d.color}" data-t="${d.score*10}"></div></div>
+        <div class="dim-score">${d.score}/10</div>
+        <div class="dim-comment">${d.comment}</div>`;
+      dimsEl.appendChild(r);
     });
-  },300);
+    setTimeout(()=>{
+      document.querySelectorAll('.dim-bar-fill').forEach(b=>{
+        b.style.transition='width 1.2s ease';b.style.width=b.dataset.t+'%';
+      });
+    },300);
+  }
 
+  // ── 人格特质标签（按评分显示对应3个）──
   const tagsEl=document.getElementById('res-tags');
   tagsEl.innerHTML='';
-  sp.traits.forEach((t,i)=>{
+  let shownTraits = [];
+  if(sp.traits && sp.traits.high && sp.traits.low){
+    shownTraits = tier === 'high' ? sp.traits.high : sp.traits.low;
+  } else if(Array.isArray(sp.traits)){
+    shownTraits = sp.traits.slice(0,3);
+  }
+  shownTraits.forEach((t,i)=>{
     const c=document.createElement('div');
-    c.className='res-chip '+(i<2?'hi':i<4?'mid':'lo');
-    c.textContent=t;tagsEl.appendChild(c);
+    c.className='res-chip '+(i===0?'hi':i===1?'mid':'lo');
+    c.textContent=t;
+    tagsEl.appendChild(c);
   });
 
+  // ── 隐藏天赋（4选2，高分前两个，低分后两个）──
   const tl=document.getElementById('res-talent-list');
   tl.innerHTML='';
-  sp.talents.forEach(t=>{
-    const li=document.createElement('li');li.textContent=t;tl.appendChild(li);
-  });
+  if(sp.talents && sp.talents.length >= 2){
+    const shown = tier === 'high' ? sp.talents.slice(0,2) : sp.talents.slice(2,4);
+    shown.forEach(t=>{
+      const li=document.createElement('li');li.textContent=t;tl.appendChild(li);
+    });
+  }
 
-  const shareText=`【洛克王国精灵人格测试】\n我的精灵人格是：${sp.name}（${sp.attr}）\n共鸣指数 ${pct}%\n🏷️ ${sp.tag}\n${sp.shareQuip}`;
+  // ── 分享文案 ──
+  const shareText=`【洛克王国精灵人格测试】\n我的精灵人格是：${sp.name}\n共鸣指数 ${pct}%`;
   document.getElementById('res-share-box').textContent=shareText;
   document.getElementById('res-share-box').dataset.shareText=shareText;
 
-  document.getElementById('page-result').className='page active card '+sp.theme;
+  document.getElementById('page-result').className='page active card '+(sp.theme || 'theme-light');
   showPage('page-result');
 }
 
