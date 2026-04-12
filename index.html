@@ -814,7 +814,7 @@ function matchSprite(){
 function showResult(sp){
   const pct=Math.floor(Math.random()*10)+88;
   const box=document.getElementById('res-sprite-img');
-  box.innerHTML=`<span class="fe">${sp.emoji || '🌟'}</span>`;
+  box.innerHTML=sp.image?`<img src="${sp.image}" alt="${sp.name}"/>`:`<span class="fe">${sp.emoji || '🌟'}</span>`;
   document.getElementById('res-name').textContent=sp.name;
   document.getElementById('res-attr').textContent=sp.attr || '未知属性';
   document.getElementById('res-tag').textContent='🏷️ '+sp.tag || '未知标签';
