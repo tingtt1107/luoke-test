@@ -567,60 +567,31 @@ function computeResult(){
 }
 
 function matchSprite(){
-  const groups = {
-    guardian:['liao'],
-    feeling:['fenfenxing','shuiling'],
-    calm:['qiliye'],
-    warrior:['yinsujian'],
-    logic:['jixiefangfang'],
-    free:['fenglingsha','molikat']
-  };
-
-  const groupScore = {
-    guardian:(scores.G||0)+(scores.F||0)+(scores.L||0),
-    feeling:(scores.S||0)+(scores.F||0)+(scores.L||0),
-    calm:(scores.C||0)+(scores.I||0)+(scores.P||0),
-    warrior:(scores.W||0)+(scores.E||0),
-    logic:(scores.J||0)+(scores.T||0)+(scores.C||0),
-    free:(scores.P||0)+(scores.X||0)+(scores.I||0)
-  };
-
-  const sortedGroups = Object.entries(groupScore)
-    .sort((a,b)=>b[1]-a[1])
-    .map(([key])=>key);
-
-  let selectedSprite = null;
-  for(const group of sortedGroups){
-    const spritesInGroup = groups[group];
-    if(spritesInGroup.length === 1){
-      selectedSprite = SPRITES.find(sp=>sp.id === spritesInGroup[0]);
-      break;
-    } else {
-      const spriteScores = spritesInGroup.map(id=>{
-        const sprite = SPRITES.find(sp=>sp.id === id);
-        let score = 0;
-        for(const [d,v] of Object.entries(sprite.keywords)){
-          score += (scores[d]||0)*v;
-        }
-        return {sprite,score};
-      }).sort((a,b)=>b.score-a.score);
-
-      // 直接选择得分高的精灵
-      selectedSprite = spriteScores[0].sprite;
-      break;
+  const ranked = SPRITES.map(sp=>{
+    let score = 0;
+    for(const [d,v] of Object.entries(sp.keywords)){
+      score += (scores[d]||0)*v;
     }
-  }
+    return {sp,score};
+  }).sort((a,b)=>b.score-a.score);
 
-  return selectedSprite || SPRITES[0];
+  const top3 = ranked.slice(0,3);
+
+  const totalWeight = 60 + 25 + 15;
+  const rand = Math.random()*totalWeight;
+
+  if(rand < 60) return top3[0].sp;
+  if(rand < 85) return top3[1].sp;
+  return top3[2].sp;
 }
 
 function showResult(sp){
   const pct=Math.floor(Math.random()*10)+88;
   const box=document.getElementById('res-sprite-img');
-  box.innerHTML=`<span class="fe">${sp.emoji || '🌟'}</span>`;
+  box.innerHTML=sp.image?`<img src="${sp.image}" alt="${sp.name}"/>`:`<span class="fe">${sp.emoji}</span>`;
   document.getElementById('res-name').textContent=sp.name;
-  document.getElementById('res-attr').textContent=sp.attr || '未知属性';
-  document.getElementById('res-tag').textContent='🏷️ '+sp.tag || '未知标签';
+  document.getElementById('res-attr').textContent=sp.attr;
+  document.getElementById('res-tag').textContent='🏷️ '+sp.tag;
   let total = Object.values(scores).reduce((a,b)=>a+b,0);
   let core = 0;
   
@@ -632,19 +603,19 @@ function showResult(sp){
   
   let finalDesc = sp.desc;
   
-  if(sp.desc){
+  if(sp.personalityTexts){
     if(ratio >= 0.42){
-      finalDesc = sp.desc.high;
+      finalDesc = sp.personalityTexts.high;
     }else if(ratio >= 0.30){
-      finalDesc = sp.desc.mid;
+      finalDesc = sp.personalityTexts.mid;
     }else{
-      finalDesc = sp.desc.low;
+      finalDesc = sp.personalityTexts.low;
     }
   }
   
-  document.getElementById('res-desc').innerHTML = finalDesc || '暂无描述';
-  document.getElementById('res-quote').innerHTML=sp.quote || '暂无语录';
-  document.getElementById('res-motto').innerHTML=sp.motto || '暂无座右铭';
+  document.getElementById('res-desc').innerHTML = finalDesc;
+  document.getElementById('res-quote').innerHTML=sp.quote;
+  document.getElementById('res-motto').innerHTML=sp.motto;
 
   document.getElementById('res-resonance-fill').style.width='0%';
   document.getElementById('res-resonance-pct').textContent='▓░░░░░░░░░ 0%';
@@ -656,52 +627,40 @@ function showResult(sp){
 
   const dimsEl=document.getElementById('res-dims');
   dimsEl.innerHTML='';
-  if(sp.dims){
-    sp.dims.forEach(d=>{
-      const r=document.createElement('div');
-      r.className='dim-row';
-      r.innerHTML=`<div class="dim-label">${d.label}</div>
-        <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:0%;background:${d.color}" data-t="${d.score*10}"></div></div>
-        <div class="dim-score">${d.score}/10</div>
-        <div class="dim-comment">${d.comment}</div>`;
-      dimsEl.appendChild(r);
+  sp.dims.forEach(d=>{
+    const r=document.createElement('div');
+    r.className='dim-row';
+    r.innerHTML=`<div class="dim-label">${d.label}</div>
+      <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width:0%;background:${d.color}" data-t="${d.score*10}"></div></div>
+      <div class="dim-score">${d.score}/10</div>
+      <div class="dim-comment">${d.comment}</div>`;
+    dimsEl.appendChild(r);
+  });
+  setTimeout(()=>{
+    document.querySelectorAll('.dim-bar-fill').forEach(b=>{
+      b.style.transition='width 1.2s ease';b.style.width=b.dataset.t+'%';
     });
-    setTimeout(()=>{
-      document.querySelectorAll('.dim-bar-fill').forEach(b=>{
-        b.style.transition='width 1.2s ease';b.style.width=b.dataset.t+'%';
-      });
-    },300);
-  } else {
-    dimsEl.innerHTML='<p style="text-align:center;color:#666;">暂无维度数据</p>';
-  }
+  },300);
 
   const tagsEl=document.getElementById('res-tags');
   tagsEl.innerHTML='';
-  if(sp.traits){
-    sp.traits.forEach((t,i)=>{
-      const c=document.createElement('div');
-      c.className='res-chip '+(i<2?'hi':i<4?'mid':'lo');
-      c.textContent=t;tagsEl.appendChild(c);
-    });
-  } else {
-    tagsEl.innerHTML='<p style="text-align:center;color:#666;">暂无特质标签</p>';
-  }
+  sp.traits.forEach((t,i)=>{
+    const c=document.createElement('div');
+    c.className='res-chip '+(i<2?'hi':i<4?'mid':'lo');
+    c.textContent=t;tagsEl.appendChild(c);
+  });
 
   const tl=document.getElementById('res-talent-list');
   tl.innerHTML='';
-  if(sp.talents){
-    sp.talents.forEach(t=>{
-      const li=document.createElement('li');li.textContent=t;tl.appendChild(li);
-    });
-  } else {
-    tl.innerHTML='<li style="text-align:center;color:#666;">暂无天赋数据</li>';
-  }
+  sp.talents.forEach(t=>{
+    const li=document.createElement('li');li.textContent=t;tl.appendChild(li);
+  });
 
-  const shareText=`【洛克王国精灵人格测试】\n我的精灵人格是：${sp.name}\n共鸣指数 ${pct}%`;
+  const shareText=`【洛克王国精灵人格测试】\n我的精灵人格是：${sp.name}（${sp.attr}）\n共鸣指数 ${pct}%\n🏷️ ${sp.tag}\n${sp.shareQuip}`;
   document.getElementById('res-share-box').textContent=shareText;
   document.getElementById('res-share-box').dataset.shareText=shareText;
 
-  document.getElementById('page-result').className='page active card '+(sp.theme || 'theme-light');
+  document.getElementById('page-result').className='page active card '+sp.theme;
   showPage('page-result');
 }
 
